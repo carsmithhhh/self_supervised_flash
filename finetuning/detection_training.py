@@ -13,6 +13,7 @@ import random
 import copy
 import math
 import sys
+sys.path.append("..")
 import numpy as np
 from tqdm import tqdm
 
@@ -26,8 +27,8 @@ import pickle
 import wandb
 
 from data_utils import make_wf_dataloaders
-from utils import *
-from mae_utils import *
+from pretraining.utils import *
+from pretraining.mae_utils import *
 from model import ConformerModel, HybridHead
 from waveforms.waveforms_module.make_waveform import BatchedLightSimulation
 from flash_detection.hybrid_loss import overall_class_acc, overall_class_purity, mined_bce_loss
@@ -38,22 +39,22 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 
 DATA_PATH = "/sdf/home/c/carsmith/sdf_data/self_supervised_flash/data/200k_3labels.npy"
 BACKBONE_CKPT = "/sdf/home/c/carsmith/sdf_data/self_supervised_flash/mae_con_200k/11.pth"
-CURRENT_CKPT_PATH = "/sdf/home/c/carsmith/sdf_data/self_supervised_flash/full_detection_0.1/"
+CURRENT_CKPT_PATH = "/sdf/home/c/carsmith/sdf_data/self_supervised_flash/det_ft_grid/sd_10/"
 os.makedirs(CURRENT_CKPT_PATH, exist_ok=True)
 
 finetune_type = None
 supervised_arc = "conformer"
-disable = True
+disable = True # for tqdm progress bars
 
-DATA_PERCENTAGE = 0.1
+DATA_PERCENTAGE = 0.10
 SEED = 42
 EPOCHS = 50
 VAL_EPOCHS = 2
 LR = 1e-4
 BATCH_SIZE = 50
 
-WANDB_PROJECT = "dino_waveforms"
-WANDB_RUN_NAME = "conformer_full_det_0.1"
+WANDB_PROJECT = "det_ft_grid"
+WANDB_RUN_NAME = "sd_10"
 
 ####################################################################################################
 
@@ -329,8 +330,8 @@ class SupervisedConformer(nn.Module):
         self.head = head
 
     def forward(self, x):
-        embeddings = conformer(x, mode='just_embeddings')
-        det_logits = head(embeddings)
+        embeddings = self.conformer(x, mode='just_embeddings')
+        det_logits = self.head(embeddings)
         return det_logits
 
 class SupervisedUNet(nn.Module):
@@ -506,7 +507,7 @@ def print_run_description(finetune_type, supervised_arc, backbone_ckpt, data_pat
     fprint(f"\n📊 DATA:")
     fprint(f"   └─ Dataset: {data_path}")
     fprint(f"   └─ Batch size: {batch_size}")
-    fprint(f"   └─ Train/Val/Test split: 20% / 10% / 70%")
+    fprint(f"   └─ Train/Val/Test split: {DATA_PERCENTAGE * 10}% / 10% / {(1-0.1-DATA_PERCENTAGE) * 10}%")
     
     # Training Hyperparameters
     fprint(f"\n⚙️  HYPERPARAMETERS:")
@@ -536,7 +537,6 @@ def print_run_description(finetune_type, supervised_arc, backbone_ckpt, data_pat
 ############################# MAIN ###################################################
 def main():
     # Define SEED first!
-    SEED = 42
     random.seed(SEED)
     np.random.seed(SEED)
     torch.manual_seed(SEED)
@@ -548,7 +548,7 @@ def main():
     
     # Load data
     train_loader, val_loader, test_loader = make_wf_dataloaders(
-        DATA_PATH, batch_size=BATCH_SIZE, val_ratio=0.1, test_ratio=0.7, generator=g, norm=False
+        DATA_PATH, batch_size=BATCH_SIZE, val_ratio=0.1, test_ratio=1 - 0.1 - DATA_PERCENTAGE, generator=g, norm=False
     )
 
     # Initialize models based on configuration
@@ -708,4 +708,3 @@ if __name__ == "__main__":
     # Run training
     results = main()
 
-    

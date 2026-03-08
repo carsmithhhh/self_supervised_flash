@@ -17,7 +17,7 @@ import torch.nn.functional as F
 from tqdm import tqdm
 
 from data_utils import *
-from linear_probe import *
+from pretraining.linear_probe import *
 from flash_detection.hybrid_loss import *
 import flash_detection.evaluation
 from flash_detection.evaluation import *

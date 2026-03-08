@@ -67,7 +67,7 @@ optimizer = torch.optim.AdamW(student.parameters(), lr=lr_base_rate, betas=(0.9,
 # scheduler = CosineAnnealingLR(optimizer, T_max=epochs * len(train_loader)) # simple cosine decay w/ out warmup
 
 ###### Version that doesn't have lr=0 for epoch 0
-def lr_lambda(epoch):
+def lr_lmbda(epoch):
     base_lr = optimizer.defaults["lr"]
     final_scale = min_lr / base_lr
 

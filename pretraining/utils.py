@@ -1,6 +1,8 @@
 import copy
 import math
 import pickle
+import sys
+sys.path.append("..")
 
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
@@ -15,7 +17,7 @@ import torch.nn.functional as F
 from tqdm import tqdm
 
 from data_utils import *
-from linear_probe import *
+from pretraining.linear_probe import *
 
 def cosine_lambda(step, total_steps, lambda_start=0.996, lambda_end=1.0):
     """Compute EMA momentum λ at current step using a cosine schedule."""

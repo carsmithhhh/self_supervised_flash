@@ -1,5 +1,7 @@
 import os
 from tqdm import tqdm
+import sys
+sys.path.append("..")
 
 import torch
 import torch.nn as nn
@@ -8,7 +10,7 @@ import torch.optim as optim
 import sys
 import math
 
-from utils import *
+from pretraining.utils import *
 
 # A single linear layer for binary classification of input tokens 
 # Train on embeddings every x training epochs as a way to evaluate quality of embeddings
