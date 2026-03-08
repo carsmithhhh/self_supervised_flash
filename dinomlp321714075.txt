@@ -1,0 +1,5585 @@
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /sdf/home/c/carsmith/.netrc.
+wandb: Currently logged in as: carsmith (carsmith-stanford-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run yybccfbz
+wandb: Tracking run with wandb version 0.25.0
+wandb: Run data is saved locally in /sdf/home/c/carsmith/flash_reconstruction/self_supervised_flash/wandb/run-20260224_132151-yybccfbz
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run dino_arctest
+wandb: ⭐️ View project at https://wandb.ai/carsmith-stanford-university/DINO_tune
+wandb: 🚀 View run at https://wandb.ai/carsmith-stanford-university/DINO_tune/runs/yybccfbz
+data keys: dict_keys(['waveforms', 'arrival_times', 'num_photons', 'token_labels', 'last_phot_arrival'])
+num prototypes:  1024
+dino masking ratio: , 0.3
+DINO projection head params: 590,848
+Total number of parameters: 12,191,948
+t1 range: -0.149 to 0.295
+s2 range: -0.241 to 0.327
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.176 to 0.293
+s2 range: -0.230 to 0.324
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.170 to 0.285
+s2 range: -0.241 to 0.339
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.160 to 0.296
+s2 range: -0.256 to 0.329
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000192
+token_weights nan: False
+t1 range: -0.170 to 0.288
+s2 range: -0.232 to 0.339
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.161 to 0.285
+s2 range: -0.247 to 0.341
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999992
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.159 to 0.285
+s2 range: -0.234 to 0.336
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.170 to 0.295
+s2 range: -0.267 to 0.346
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.146 to 0.288
+s2 range: -0.236 to 0.339
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000181
+token_weights nan: False
+t1 range: -0.151 to 0.286
+s2 range: -0.278 to 0.329
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000176
+token_weights nan: False
+t1 range: -0.137 to 0.289
+s2 range: -0.256 to 0.337
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.161 to 0.289
+s2 range: -0.256 to 0.332
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000187
+token_weights nan: False
+t1 range: -0.171 to 0.293
+s2 range: -0.245 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000195
+token_weights nan: False
+t1 range: -0.153 to 0.289
+s2 range: -0.260 to 0.333
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000188
+token_weights nan: False
+t1 range: -0.168 to 0.288
+s2 range: -0.252 to 0.332
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.154 to 0.287
+s2 range: -0.241 to 0.331
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.174 to 0.290
+s2 range: -0.233 to 0.345
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000198
+token_weights nan: False
+t1 range: -0.143 to 0.289
+s2 range: -0.265 to 0.345
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999994
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.171 to 0.290
+s2 range: -0.253 to 0.338
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000191
+token_weights nan: False
+t1 range: -0.151 to 0.284
+s2 range: -0.239 to 0.343
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.161 to 0.287
+s2 range: -0.222 to 0.336
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000197
+token_weights nan: False
+t1 range: -0.151 to 0.294
+s2 range: -0.236 to 0.339
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000187
+token_weights nan: False
+t1 range: -0.180 to 0.290
+s2 range: -0.240 to 0.333
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000192
+token_weights nan: False
+t1 range: -0.143 to 0.289
+s2 range: -0.245 to 0.320
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999994
+student_probs nan: False
+student_probs min: 0.000194
+token_weights nan: False
+t1 range: -0.155 to 0.286
+s2 range: -0.244 to 0.330
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.171 to 0.285
+s2 range: -0.244 to 0.344
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.172 to 0.286
+s2 range: -0.231 to 0.334
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.172 to 0.295
+s2 range: -0.240 to 0.342
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000181
+token_weights nan: False
+t1 range: -0.173 to 0.289
+s2 range: -0.233 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000194
+token_weights nan: False
+t1 range: -0.156 to 0.287
+s2 range: -0.265 to 0.338
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000191
+token_weights nan: False
+t1 range: -0.157 to 0.285
+s2 range: -0.228 to 0.339
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000137
+token_weights nan: False
+t1 range: -0.139 to 0.289
+s2 range: -0.269 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.152 to 0.294
+s2 range: -0.235 to 0.344
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999991
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.184 to 0.290
+s2 range: -0.254 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.140 to 0.289
+s2 range: -0.258 to 0.339
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.163 to 0.290
+s2 range: -0.246 to 0.348
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.167 to 0.289
+s2 range: -0.236 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.149 to 0.286
+s2 range: -0.224 to 0.374
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.153 to 0.297
+s2 range: -0.240 to 0.344
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.147 to 0.285
+s2 range: -0.234 to 0.364
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.147 to 0.283
+s2 range: -0.273 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.162 to 0.295
+s2 range: -0.241 to 0.348
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.140 to 0.293
+s2 range: -0.247 to 0.338
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.157 to 0.293
+s2 range: -0.252 to 0.338
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.168 to 0.298
+s2 range: -0.241 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.139 to 0.291
+s2 range: -0.230 to 0.338
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000181
+token_weights nan: False
+t1 range: -0.168 to 0.297
+s2 range: -0.236 to 0.333
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.156 to 0.285
+s2 range: -0.258 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.144 to 0.291
+s2 range: -0.242 to 0.346
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.146 to 0.290
+s2 range: -0.226 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000184
+token_weights nan: False
+t1 range: -0.160 to 0.290
+s2 range: -0.232 to 0.337
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.142 to 0.297
+s2 range: -0.258 to 0.327
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.150 to 0.286
+s2 range: -0.244 to 0.331
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.144 to 0.283
+s2 range: -0.252 to 0.340
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999992
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.160 to 0.287
+s2 range: -0.249 to 0.349
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.166 to 0.288
+s2 range: -0.255 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000191
+token_weights nan: False
+t1 range: -0.180 to 0.291
+s2 range: -0.262 to 0.366
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999994
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.174 to 0.288
+s2 range: -0.240 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999990
+student_probs nan: False
+student_probs min: 0.000181
+token_weights nan: False
+t1 range: -0.143 to 0.292
+s2 range: -0.255 to 0.344
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.143 to 0.297
+s2 range: -0.258 to 0.352
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.155 to 0.300
+s2 range: -0.250 to 0.332
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.165 to 0.292
+s2 range: -0.276 to 0.337
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999988
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.165 to 0.297
+s2 range: -0.227 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.151 to 0.289
+s2 range: -0.234 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.156 to 0.295
+s2 range: -0.247 to 0.355
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.176 to 0.291
+s2 range: -0.237 to 0.348
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000188
+token_weights nan: False
+t1 range: -0.148 to 0.294
+s2 range: -0.228 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.169 to 0.291
+s2 range: -0.243 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.170 to 0.287
+s2 range: -0.249 to 0.352
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000193
+token_weights nan: False
+t1 range: -0.156 to 0.288
+s2 range: -0.253 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000137
+token_weights nan: False
+t1 range: -0.177 to 0.290
+s2 range: -0.258 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999990
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.144 to 0.295
+s2 range: -0.250 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.165 to 0.295
+s2 range: -0.251 to 0.362
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.166 to 0.298
+s2 range: -0.236 to 0.341
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999981
+student_probs nan: False
+student_probs min: 0.000187
+token_weights nan: False
+t1 range: -0.157 to 0.287
+s2 range: -0.247 to 0.340
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.163 to 0.288
+s2 range: -0.245 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999993
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.160 to 0.287
+s2 range: -0.232 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999992
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.143 to 0.291
+s2 range: -0.247 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.141 to 0.293
+s2 range: -0.243 to 0.346
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000178
+token_weights nan: False
+t1 range: -0.152 to 0.288
+s2 range: -0.246 to 0.355
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.161 to 0.293
+s2 range: -0.236 to 0.347
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.143 to 0.299
+s2 range: -0.259 to 0.342
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000181
+token_weights nan: False
+t1 range: -0.168 to 0.305
+s2 range: -0.236 to 0.356
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.170 to 0.290
+s2 range: -0.243 to 0.377
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.144 to 0.289
+s2 range: -0.226 to 0.358
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.151 to 0.286
+s2 range: -0.265 to 0.344
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.160 to 0.305
+s2 range: -0.243 to 0.366
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.167 to 0.292
+s2 range: -0.237 to 0.382
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.137 to 0.299
+s2 range: -0.236 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000188
+token_weights nan: False
+t1 range: -0.167 to 0.288
+s2 range: -0.243 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.158 to 0.295
+s2 range: -0.223 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000144
+token_weights nan: False
+t1 range: -0.158 to 0.303
+s2 range: -0.239 to 0.373
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.158 to 0.299
+s2 range: -0.230 to 0.344
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.145 to 0.298
+s2 range: -0.233 to 0.362
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.140 to 0.296
+s2 range: -0.249 to 0.367
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.162 to 0.296
+s2 range: -0.225 to 0.370
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.151 to 0.290
+s2 range: -0.253 to 0.395
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999993
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.151 to 0.297
+s2 range: -0.230 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.134 to 0.296
+s2 range: -0.238 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.151 to 0.296
+s2 range: -0.243 to 0.342
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000190
+token_weights nan: False
+t1 range: -0.151 to 0.295
+s2 range: -0.255 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.172 to 0.290
+s2 range: -0.243 to 0.349
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999989
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.150 to 0.297
+s2 range: -0.234 to 0.346
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.169 to 0.292
+s2 range: -0.220 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.167 to 0.301
+s2 range: -0.253 to 0.356
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000184
+token_weights nan: False
+t1 range: -0.158 to 0.296
+s2 range: -0.232 to 0.334
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000178
+token_weights nan: False
+t1 range: -0.182 to 0.296
+s2 range: -0.242 to 0.353
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.139 to 0.302
+s2 range: -0.233 to 0.349
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000178
+token_weights nan: False
+t1 range: -0.154 to 0.293
+s2 range: -0.243 to 0.340
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.168 to 0.303
+s2 range: -0.222 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999994
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.150 to 0.293
+s2 range: -0.253 to 0.355
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.170 to 0.304
+s2 range: -0.220 to 0.356
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.168 to 0.307
+s2 range: -0.240 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.145 to 0.305
+s2 range: -0.242 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.169 to 0.298
+s2 range: -0.252 to 0.366
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.165 to 0.294
+s2 range: -0.234 to 0.359
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.137 to 0.301
+s2 range: -0.247 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.166 to 0.298
+s2 range: -0.244 to 0.352
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.150 to 0.291
+s2 range: -0.252 to 0.343
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999989
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.143 to 0.307
+s2 range: -0.243 to 0.376
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.169 to 0.294
+s2 range: -0.226 to 0.349
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.159 to 0.294
+s2 range: -0.257 to 0.368
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.161 to 0.303
+s2 range: -0.242 to 0.371
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.172 to 0.299
+s2 range: -0.219 to 0.359
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.167 to 0.295
+s2 range: -0.260 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000137
+token_weights nan: False
+t1 range: -0.159 to 0.294
+s2 range: -0.248 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.164 to 0.301
+s2 range: -0.238 to 0.361
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.153 to 0.301
+s2 range: -0.246 to 0.362
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.174 to 0.308
+s2 range: -0.257 to 0.351
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.164 to 0.303
+s2 range: -0.248 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.152 to 0.298
+s2 range: -0.263 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.161 to 0.301
+s2 range: -0.268 to 0.362
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.166 to 0.307
+s2 range: -0.270 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.145 to 0.296
+s2 range: -0.266 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.147 to 0.296
+s2 range: -0.270 to 0.350
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.166 to 0.309
+s2 range: -0.231 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.136 to 0.298
+s2 range: -0.242 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000176
+token_weights nan: False
+t1 range: -0.169 to 0.301
+s2 range: -0.252 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.157 to 0.301
+s2 range: -0.231 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.170 to 0.302
+s2 range: -0.243 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.169 to 0.299
+s2 range: -0.249 to 0.367
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.175 to 0.299
+s2 range: -0.277 to 0.361
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.156 to 0.302
+s2 range: -0.273 to 0.392
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.175 to 0.299
+s2 range: -0.251 to 0.386
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000176
+token_weights nan: False
+t1 range: -0.148 to 0.302
+s2 range: -0.251 to 0.358
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.141 to 0.304
+s2 range: -0.236 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.162 to 0.299
+s2 range: -0.240 to 0.367
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.148 to 0.306
+s2 range: -0.237 to 0.355
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.171 to 0.301
+s2 range: -0.238 to 0.355
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.137 to 0.297
+s2 range: -0.278 to 0.369
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000176
+token_weights nan: False
+t1 range: -0.175 to 0.301
+s2 range: -0.240 to 0.360
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000142
+token_weights nan: False
+t1 range: -0.144 to 0.306
+s2 range: -0.228 to 0.370
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.167 to 0.306
+s2 range: -0.228 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000183
+token_weights nan: False
+t1 range: -0.162 to 0.312
+s2 range: -0.240 to 0.376
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.165 to 0.300
+s2 range: -0.239 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.142 to 0.299
+s2 range: -0.245 to 0.374
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.170 to 0.307
+s2 range: -0.231 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.145 to 0.301
+s2 range: -0.244 to 0.402
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.159 to 0.308
+s2 range: -0.246 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.157 to 0.297
+s2 range: -0.218 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.175 to 0.301
+s2 range: -0.256 to 0.402
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.167 to 0.304
+s2 range: -0.243 to 0.383
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999996
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.140 to 0.301
+s2 range: -0.235 to 0.369
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.147 to 0.304
+s2 range: -0.232 to 0.376
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.149 to 0.302
+s2 range: -0.218 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000189
+token_weights nan: False
+t1 range: -0.160 to 0.299
+s2 range: -0.238 to 0.365
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.173 to 0.317
+s2 range: -0.243 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.164 to 0.299
+s2 range: -0.238 to 0.369
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.173 to 0.299
+s2 range: -0.260 to 0.366
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.166 to 0.307
+s2 range: -0.241 to 0.354
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000187
+token_weights nan: False
+t1 range: -0.168 to 0.306
+s2 range: -0.237 to 0.366
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.143 to 0.309
+s2 range: -0.243 to 0.362
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999994
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.160 to 0.323
+s2 range: -0.250 to 0.365
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000176
+token_weights nan: False
+t1 range: -0.142 to 0.309
+s2 range: -0.256 to 0.378
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.150 to 0.303
+s2 range: -0.238 to 0.355
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.163 to 0.303
+s2 range: -0.242 to 0.378
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.146 to 0.314
+s2 range: -0.253 to 0.395
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.168 to 0.320
+s2 range: -0.265 to 0.396
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.163 to 0.306
+s2 range: -0.229 to 0.371
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.167 to 0.306
+s2 range: -0.252 to 0.362
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.148 to 0.309
+s2 range: -0.249 to 0.374
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.153 to 0.307
+s2 range: -0.231 to 0.369
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.169 to 0.307
+s2 range: -0.229 to 0.381
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.140 to 0.307
+s2 range: -0.251 to 0.369
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.138 to 0.306
+s2 range: -0.230 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.163 to 0.301
+s2 range: -0.253 to 0.359
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.158 to 0.303
+s2 range: -0.245 to 0.363
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.166 to 0.307
+s2 range: -0.258 to 0.368
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.166 to 0.305
+s2 range: -0.243 to 0.371
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.167 to 0.307
+s2 range: -0.226 to 0.368
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000182
+token_weights nan: False
+t1 range: -0.167 to 0.313
+s2 range: -0.259 to 0.357
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.159 to 0.305
+s2 range: -0.229 to 0.381
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.150 to 0.306
+s2 range: -0.239 to 0.394
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.149 to 0.308
+s2 range: -0.241 to 0.370
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000184
+token_weights nan: False
+t1 range: -0.155 to 0.306
+s2 range: -0.265 to 0.377
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.163 to 0.304
+s2 range: -0.264 to 0.373
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.141 to 0.310
+s2 range: -0.243 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.156 to 0.312
+s2 range: -0.222 to 0.392
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.151 to 0.314
+s2 range: -0.226 to 0.383
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.173 to 0.310
+s2 range: -0.246 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000186
+token_weights nan: False
+t1 range: -0.163 to 0.309
+s2 range: -0.222 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.151 to 0.313
+s2 range: -0.238 to 0.371
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.161 to 0.309
+s2 range: -0.248 to 0.370
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.148 to 0.311
+s2 range: -0.243 to 0.373
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.166 to 0.308
+s2 range: -0.237 to 0.365
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000190
+token_weights nan: False
+t1 range: -0.143 to 0.307
+s2 range: -0.224 to 0.395
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.167 to 0.309
+s2 range: -0.248 to 0.379
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999995
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.150 to 0.313
+s2 range: -0.256 to 0.368
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000185
+token_weights nan: False
+t1 range: -0.151 to 0.310
+s2 range: -0.259 to 0.386
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.164 to 0.312
+s2 range: -0.238 to 0.387
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.171 to 0.320
+s2 range: -0.255 to 0.380
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.169 to 0.308
+s2 range: -0.249 to 0.376
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.167 to 0.307
+s2 range: -0.237 to 0.364
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.162 to 0.316
+s2 range: -0.254 to 0.384
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.167 to 0.305
+s2 range: -0.239 to 0.379
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999997
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.151 to 0.309
+s2 range: -0.255 to 0.377
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.135 to 0.313
+s2 range: -0.240 to 0.379
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.172 to 0.310
+s2 range: -0.268 to 0.371
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.146 to 0.315
+s2 range: -0.226 to 0.379
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.164 to 0.314
+s2 range: -0.259 to 0.390
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.162 to 0.313
+s2 range: -0.247 to 0.390
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.140 to 0.310
+s2 range: -0.252 to 0.375
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.161 to 0.311
+s2 range: -0.251 to 0.393
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.159 to 0.318
+s2 range: -0.246 to 0.378
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.152 to 0.315
+s2 range: -0.260 to 0.389
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.132 to 0.310
+s2 range: -0.227 to 0.402
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.167 to 0.313
+s2 range: -0.280 to 0.379
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.175 to 0.315
+s2 range: -0.238 to 0.386
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.134 to 0.313
+s2 range: -0.258 to 0.399
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.153 to 0.310
+s2 range: -0.263 to 0.381
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.169 to 0.316
+s2 range: -0.245 to 0.389
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.159 to 0.322
+s2 range: -0.237 to 0.371
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.155 to 0.313
+s2 range: -0.227 to 0.398
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.164 to 0.319
+s2 range: -0.223 to 0.373
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000178
+token_weights nan: False
+t1 range: -0.161 to 0.315
+s2 range: -0.224 to 0.381
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.159 to 0.315
+s2 range: -0.259 to 0.393
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.172 to 0.328
+s2 range: -0.262 to 0.390
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.152 to 0.321
+s2 range: -0.231 to 0.384
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.146 to 0.318
+s2 range: -0.247 to 0.387
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.167 to 0.319
+s2 range: -0.229 to 0.386
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.144 to 0.317
+s2 range: -0.234 to 0.385
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.158 to 0.320
+s2 range: -0.256 to 0.389
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.171 to 0.314
+s2 range: -0.239 to 0.411
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.145 to 0.315
+s2 range: -0.256 to 0.398
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.172 to 0.319
+s2 range: -0.228 to 0.395
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.145 to 0.321
+s2 range: -0.226 to 0.393
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.134 to 0.320
+s2 range: -0.269 to 0.380
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999998
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.168 to 0.316
+s2 range: -0.249 to 0.387
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.155 to 0.316
+s2 range: -0.264 to 0.404
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000181
+token_weights nan: False
+t1 range: -0.178 to 0.320
+s2 range: -0.249 to 0.383
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.144 to 0.318
+s2 range: -0.265 to 0.385
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000176
+token_weights nan: False
+t1 range: -0.137 to 0.321
+s2 range: -0.240 to 0.392
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.156 to 0.317
+s2 range: -0.253 to 0.395
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.158 to 0.317
+s2 range: -0.254 to 0.408
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.144 to 0.322
+s2 range: -0.241 to 0.396
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.170 to 0.316
+s2 range: -0.259 to 0.394
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.137 to 0.328
+s2 range: -0.249 to 0.391
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.134 to 0.318
+s2 range: -0.280 to 0.396
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.150 to 0.323
+s2 range: -0.250 to 0.393
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.147 to 0.324
+s2 range: -0.234 to 0.390
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.153 to 0.324
+s2 range: -0.262 to 0.398
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.160 to 0.322
+s2 range: -0.253 to 0.392
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.164 to 0.323
+s2 range: -0.240 to 0.386
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.157 to 0.325
+s2 range: -0.249 to 0.412
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.148 to 0.322
+s2 range: -0.224 to 0.396
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.134 to 0.329
+s2 range: -0.231 to 0.394
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.149 to 0.318
+s2 range: -0.228 to 0.405
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.158 to 0.324
+s2 range: -0.239 to 0.400
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.158 to 0.323
+s2 range: -0.225 to 0.425
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.170 to 0.322
+s2 range: -0.227 to 0.394
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.146 to 0.324
+s2 range: -0.243 to 0.429
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.156 to 0.325
+s2 range: -0.250 to 0.398
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000180
+token_weights nan: False
+t1 range: -0.155 to 0.326
+s2 range: -0.229 to 0.394
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.156 to 0.323
+s2 range: -0.230 to 0.414
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.161 to 0.328
+s2 range: -0.273 to 0.416
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.148 to 0.321
+s2 range: -0.252 to 0.401
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.164 to 0.330
+s2 range: -0.241 to 0.430
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 0.999999
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.155 to 0.327
+s2 range: -0.247 to 0.402
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000177
+token_weights nan: False
+t1 range: -0.160 to 0.326
+s2 range: -0.238 to 0.412
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.145 to 0.324
+s2 range: -0.246 to 0.398
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.161 to 0.330
+s2 range: -0.268 to 0.427
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.167 to 0.329
+s2 range: -0.239 to 0.411
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000175
+token_weights nan: False
+t1 range: -0.139 to 0.331
+s2 range: -0.228 to 0.411
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.161 to 0.323
+s2 range: -0.236 to 0.424
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.153 to 0.329
+s2 range: -0.242 to 0.408
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.137 to 0.330
+s2 range: -0.249 to 0.428
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000178
+token_weights nan: False
+t1 range: -0.149 to 0.336
+s2 range: -0.257 to 0.420
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000179
+token_weights nan: False
+t1 range: -0.139 to 0.336
+s2 range: -0.236 to 0.414
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.172 to 0.333
+s2 range: -0.239 to 0.411
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.167 to 0.328
+s2 range: -0.224 to 0.421
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.164 to 0.333
+s2 range: -0.243 to 0.409
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.164 to 0.331
+s2 range: -0.229 to 0.423
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.169 to 0.332
+s2 range: -0.230 to 0.423
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.167 to 0.326
+s2 range: -0.245 to 0.413
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.164 to 0.335
+s2 range: -0.241 to 0.412
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000170
+token_weights nan: False
+t1 range: -0.153 to 0.332
+s2 range: -0.239 to 0.420
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.159 to 0.332
+s2 range: -0.265 to 0.429
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.160 to 0.329
+s2 range: -0.251 to 0.420
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.152 to 0.331
+s2 range: -0.236 to 0.436
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.181 to 0.330
+s2 range: -0.207 to 0.454
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.150 to 0.329
+s2 range: -0.256 to 0.429
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.152 to 0.331
+s2 range: -0.253 to 0.423
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000133
+token_weights nan: False
+t1 range: -0.151 to 0.332
+s2 range: -0.247 to 0.443
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.151 to 0.336
+s2 range: -0.232 to 0.438
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000173
+token_weights nan: False
+t1 range: -0.153 to 0.329
+s2 range: -0.239 to 0.437
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.147 to 0.337
+s2 range: -0.289 to 0.431
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.150 to 0.331
+s2 range: -0.267 to 0.437
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.133 to 0.335
+s2 range: -0.243 to 0.432
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.150 to 0.338
+s2 range: -0.225 to 0.431
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000171
+token_weights nan: False
+t1 range: -0.167 to 0.333
+s2 range: -0.233 to 0.429
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.157 to 0.340
+s2 range: -0.243 to 0.428
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.146 to 0.334
+s2 range: -0.258 to 0.425
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.164 to 0.338
+s2 range: -0.246 to 0.426
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.151 to 0.342
+s2 range: -0.234 to 0.436
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.163 to 0.333
+s2 range: -0.254 to 0.425
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.165 to 0.336
+s2 range: -0.273 to 0.434
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.139 to 0.340
+s2 range: -0.240 to 0.420
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.149 to 0.336
+s2 range: -0.237 to 0.429
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.156 to 0.335
+s2 range: -0.229 to 0.443
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.142 to 0.338
+s2 range: -0.235 to 0.430
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.131 to 0.336
+s2 range: -0.258 to 0.439
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.165 to 0.338
+s2 range: -0.237 to 0.432
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.149 to 0.340
+s2 range: -0.237 to 0.436
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.151 to 0.342
+s2 range: -0.236 to 0.429
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.153 to 0.334
+s2 range: -0.250 to 0.425
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.160 to 0.340
+s2 range: -0.236 to 0.436
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.159 to 0.348
+s2 range: -0.228 to 0.432
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.161 to 0.342
+s2 range: -0.244 to 0.442
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.160 to 0.345
+s2 range: -0.246 to 0.436
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.165 to 0.349
+s2 range: -0.253 to 0.426
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.148 to 0.346
+s2 range: -0.251 to 0.440
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.149 to 0.343
+s2 range: -0.246 to 0.432
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000141
+token_weights nan: False
+t1 range: -0.159 to 0.351
+s2 range: -0.235 to 0.440
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.156 to 0.351
+s2 range: -0.266 to 0.465
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.146 to 0.345
+s2 range: -0.236 to 0.453
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.159 to 0.346
+s2 range: -0.231 to 0.426
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.151 to 0.344
+s2 range: -0.232 to 0.437
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.168 to 0.348
+s2 range: -0.260 to 0.430
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000140
+token_weights nan: False
+t1 range: -0.181 to 0.346
+s2 range: -0.217 to 0.442
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000174
+token_weights nan: False
+t1 range: -0.151 to 0.349
+s2 range: -0.257 to 0.449
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.149 to 0.350
+s2 range: -0.214 to 0.449
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.158 to 0.343
+s2 range: -0.248 to 0.437
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.169 to 0.347
+s2 range: -0.242 to 0.449
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.149 to 0.354
+s2 range: -0.239 to 0.448
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.153 to 0.347
+s2 range: -0.243 to 0.439
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.150 to 0.347
+s2 range: -0.229 to 0.462
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.157 to 0.352
+s2 range: -0.243 to 0.439
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.162 to 0.345
+s2 range: -0.227 to 0.468
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.147 to 0.350
+s2 range: -0.234 to 0.463
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.157 to 0.350
+s2 range: -0.244 to 0.449
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.159 to 0.358
+s2 range: -0.238 to 0.458
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.144 to 0.348
+s2 range: -0.237 to 0.447
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.142 to 0.355
+s2 range: -0.243 to 0.450
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.167 to 0.352
+s2 range: -0.241 to 0.456
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.156 to 0.358
+s2 range: -0.238 to 0.445
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.155 to 0.352
+s2 range: -0.211 to 0.446
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.151 to 0.353
+s2 range: -0.234 to 0.444
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.135 to 0.350
+s2 range: -0.243 to 0.447
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.145 to 0.352
+s2 range: -0.251 to 0.471
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.177 to 0.353
+s2 range: -0.247 to 0.477
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.155 to 0.360
+s2 range: -0.249 to 0.459
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000142
+token_weights nan: False
+t1 range: -0.143 to 0.355
+s2 range: -0.235 to 0.456
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.162 to 0.359
+s2 range: -0.219 to 0.461
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.148 to 0.359
+s2 range: -0.250 to 0.460
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.152 to 0.354
+s2 range: -0.226 to 0.458
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.151 to 0.357
+s2 range: -0.251 to 0.448
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.151 to 0.359
+s2 range: -0.243 to 0.458
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.149 to 0.359
+s2 range: -0.223 to 0.446
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.152 to 0.360
+s2 range: -0.261 to 0.460
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.154 to 0.366
+s2 range: -0.235 to 0.457
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.159 to 0.361
+s2 range: -0.221 to 0.470
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.154 to 0.363
+s2 range: -0.231 to 0.467
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.167 to 0.365
+s2 range: -0.242 to 0.454
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.166 to 0.361
+s2 range: -0.239 to 0.466
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.174 to 0.359
+s2 range: -0.257 to 0.468
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.150 to 0.361
+s2 range: -0.264 to 0.448
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.145 to 0.363
+s2 range: -0.217 to 0.460
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000138
+token_weights nan: False
+t1 range: -0.142 to 0.366
+s2 range: -0.224 to 0.471
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.151 to 0.365
+s2 range: -0.224 to 0.463
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000138
+token_weights nan: False
+t1 range: -0.160 to 0.365
+s2 range: -0.244 to 0.475
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.154 to 0.370
+s2 range: -0.225 to 0.475
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.164 to 0.366
+s2 range: -0.237 to 0.469
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.173 to 0.368
+s2 range: -0.231 to 0.489
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000144
+token_weights nan: False
+t1 range: -0.156 to 0.366
+s2 range: -0.286 to 0.473
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.150 to 0.365
+s2 range: -0.258 to 0.467
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.170 to 0.370
+s2 range: -0.239 to 0.470
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000137
+token_weights nan: False
+t1 range: -0.156 to 0.373
+s2 range: -0.224 to 0.473
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.151 to 0.371
+s2 range: -0.243 to 0.474
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.157 to 0.370
+s2 range: -0.225 to 0.469
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.164 to 0.380
+s2 range: -0.235 to 0.469
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.149 to 0.380
+s2 range: -0.261 to 0.469
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.143 to 0.374
+s2 range: -0.251 to 0.479
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.150 to 0.373
+s2 range: -0.233 to 0.483
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.153 to 0.372
+s2 range: -0.231 to 0.478
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.166 to 0.374
+s2 range: -0.222 to 0.476
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.155 to 0.375
+s2 range: -0.245 to 0.481
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.139 to 0.375
+s2 range: -0.250 to 0.479
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.163 to 0.378
+s2 range: -0.225 to 0.481
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.172 to 0.377
+s2 range: -0.233 to 0.488
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.153 to 0.375
+s2 range: -0.240 to 0.470
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.152 to 0.378
+s2 range: -0.223 to 0.468
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.155 to 0.378
+s2 range: -0.224 to 0.486
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.170 to 0.381
+s2 range: -0.243 to 0.474
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.144 to 0.377
+s2 range: -0.238 to 0.471
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.175 to 0.378
+s2 range: -0.232 to 0.471
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000144
+token_weights nan: False
+t1 range: -0.139 to 0.379
+s2 range: -0.241 to 0.497
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.161 to 0.382
+s2 range: -0.230 to 0.481
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.163 to 0.379
+s2 range: -0.217 to 0.485
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.157 to 0.384
+s2 range: -0.227 to 0.484
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.145 to 0.382
+s2 range: -0.242 to 0.486
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.150 to 0.381
+s2 range: -0.226 to 0.473
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.178 to 0.382
+s2 range: -0.239 to 0.483
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000144
+token_weights nan: False
+t1 range: -0.161 to 0.386
+s2 range: -0.246 to 0.483
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.143 to 0.383
+s2 range: -0.223 to 0.492
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.154 to 0.387
+s2 range: -0.258 to 0.478
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.146 to 0.387
+s2 range: -0.286 to 0.487
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.160 to 0.385
+s2 range: -0.252 to 0.492
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.152 to 0.385
+s2 range: -0.260 to 0.483
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.151 to 0.383
+s2 range: -0.234 to 0.482
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.164 to 0.388
+s2 range: -0.225 to 0.478
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.172 to 0.389
+s2 range: -0.228 to 0.487
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.158 to 0.391
+s2 range: -0.231 to 0.490
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.178 to 0.389
+s2 range: -0.221 to 0.498
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.140 to 0.388
+s2 range: -0.217 to 0.487
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.151 to 0.390
+s2 range: -0.238 to 0.498
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.171 to 0.386
+s2 range: -0.239 to 0.484
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.149 to 0.390
+s2 range: -0.247 to 0.478
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.143 to 0.391
+s2 range: -0.247 to 0.503
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.147 to 0.398
+s2 range: -0.236 to 0.488
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.145 to 0.396
+s2 range: -0.236 to 0.484
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.159 to 0.394
+s2 range: -0.237 to 0.489
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000142
+token_weights nan: False
+t1 range: -0.145 to 0.391
+s2 range: -0.222 to 0.491
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.172 to 0.393
+s2 range: -0.249 to 0.487
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.162 to 0.395
+s2 range: -0.239 to 0.490
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.166 to 0.396
+s2 range: -0.229 to 0.509
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.160 to 0.396
+s2 range: -0.252 to 0.506
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.146 to 0.396
+s2 range: -0.224 to 0.491
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.160 to 0.399
+s2 range: -0.209 to 0.496
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.164 to 0.396
+s2 range: -0.231 to 0.491
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.156 to 0.401
+s2 range: -0.234 to 0.502
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.160 to 0.403
+s2 range: -0.211 to 0.493
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.151 to 0.403
+s2 range: -0.227 to 0.509
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.155 to 0.400
+s2 range: -0.266 to 0.487
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.151 to 0.399
+s2 range: -0.252 to 0.503
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000169
+token_weights nan: False
+t1 range: -0.142 to 0.397
+s2 range: -0.239 to 0.485
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000146
+token_weights nan: False
+t1 range: -0.170 to 0.397
+s2 range: -0.240 to 0.499
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.141 to 0.401
+s2 range: -0.231 to 0.499
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.162 to 0.404
+s2 range: -0.250 to 0.500
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.143 to 0.401
+s2 range: -0.262 to 0.503
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.133 to 0.406
+s2 range: -0.238 to 0.504
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000144
+token_weights nan: False
+t1 range: -0.161 to 0.405
+s2 range: -0.227 to 0.488
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.148 to 0.402
+s2 range: -0.241 to 0.491
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.155 to 0.403
+s2 range: -0.262 to 0.503
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000166
+token_weights nan: False
+t1 range: -0.165 to 0.407
+s2 range: -0.260 to 0.491
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.165 to 0.410
+s2 range: -0.245 to 0.505
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.152 to 0.407
+s2 range: -0.222 to 0.496
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.153 to 0.406
+s2 range: -0.235 to 0.514
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.145 to 0.406
+s2 range: -0.222 to 0.494
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.153 to 0.412
+s2 range: -0.225 to 0.502
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.132 to 0.409
+s2 range: -0.224 to 0.506
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.163 to 0.409
+s2 range: -0.242 to 0.505
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000141
+token_weights nan: False
+t1 range: -0.150 to 0.411
+s2 range: -0.225 to 0.493
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.150 to 0.413
+s2 range: -0.228 to 0.504
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.144 to 0.413
+s2 range: -0.265 to 0.511
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.157 to 0.417
+s2 range: -0.211 to 0.503
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.167 to 0.416
+s2 range: -0.222 to 0.505
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000143
+token_weights nan: False
+t1 range: -0.154 to 0.414
+s2 range: -0.254 to 0.504
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.156 to 0.415
+s2 range: -0.242 to 0.517
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.164 to 0.419
+s2 range: -0.242 to 0.504
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.147 to 0.411
+s2 range: -0.244 to 0.497
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.150 to 0.421
+s2 range: -0.244 to 0.505
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.156 to 0.415
+s2 range: -0.222 to 0.521
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.159 to 0.422
+s2 range: -0.227 to 0.511
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.168 to 0.419
+s2 range: -0.218 to 0.508
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.170 to 0.415
+s2 range: -0.262 to 0.508
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.150 to 0.419
+s2 range: -0.241 to 0.506
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.135 to 0.424
+s2 range: -0.244 to 0.522
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.154 to 0.418
+s2 range: -0.252 to 0.509
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000144
+token_weights nan: False
+t1 range: -0.170 to 0.416
+s2 range: -0.244 to 0.524
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.168 to 0.419
+s2 range: -0.237 to 0.514
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.165 to 0.422
+s2 range: -0.233 to 0.524
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.164 to 0.421
+s2 range: -0.229 to 0.510
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000140
+token_weights nan: False
+t1 range: -0.153 to 0.422
+s2 range: -0.235 to 0.509
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.154 to 0.425
+s2 range: -0.212 to 0.507
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.139 to 0.423
+s2 range: -0.234 to 0.506
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.146 to 0.425
+s2 range: -0.238 to 0.522
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.137 to 0.420
+s2 range: -0.253 to 0.510
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.159 to 0.426
+s2 range: -0.211 to 0.514
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000172
+token_weights nan: False
+t1 range: -0.145 to 0.424
+s2 range: -0.235 to 0.514
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.165 to 0.424
+s2 range: -0.227 to 0.511
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000141
+token_weights nan: False
+t1 range: -0.167 to 0.427
+s2 range: -0.222 to 0.509
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.149 to 0.428
+s2 range: -0.246 to 0.514
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.170 to 0.427
+s2 range: -0.229 to 0.508
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.156 to 0.429
+s2 range: -0.235 to 0.512
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.161 to 0.427
+s2 range: -0.220 to 0.511
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.165 to 0.429
+s2 range: -0.249 to 0.513
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000168
+token_weights nan: False
+t1 range: -0.175 to 0.431
+s2 range: -0.214 to 0.520
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.177 to 0.428
+s2 range: -0.253 to 0.525
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.143 to 0.429
+s2 range: -0.233 to 0.515
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.156 to 0.429
+s2 range: -0.228 to 0.523
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.158 to 0.427
+s2 range: -0.245 to 0.518
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.150 to 0.431
+s2 range: -0.246 to 0.517
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.154 to 0.434
+s2 range: -0.230 to 0.515
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.180 to 0.435
+s2 range: -0.250 to 0.522
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000167
+token_weights nan: False
+t1 range: -0.160 to 0.436
+s2 range: -0.230 to 0.513
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.149 to 0.431
+s2 range: -0.225 to 0.512
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.147 to 0.436
+s2 range: -0.239 to 0.522
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.158 to 0.436
+s2 range: -0.232 to 0.511
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.163 to 0.433
+s2 range: -0.231 to 0.522
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.149 to 0.435
+s2 range: -0.227 to 0.528
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.167 to 0.438
+s2 range: -0.243 to 0.512
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.151 to 0.439
+s2 range: -0.233 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.144 to 0.438
+s2 range: -0.219 to 0.516
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.163 to 0.439
+s2 range: -0.230 to 0.518
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.164 to 0.442
+s2 range: -0.238 to 0.516
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.146 to 0.441
+s2 range: -0.257 to 0.544
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.151 to 0.437
+s2 range: -0.211 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000139
+token_weights nan: False
+t1 range: -0.174 to 0.445
+s2 range: -0.229 to 0.523
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.150 to 0.439
+s2 range: -0.221 to 0.513
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000141
+token_weights nan: False
+t1 range: -0.143 to 0.441
+s2 range: -0.233 to 0.525
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000138
+token_weights nan: False
+t1 range: -0.144 to 0.446
+s2 range: -0.223 to 0.528
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.155 to 0.443
+s2 range: -0.244 to 0.519
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.168 to 0.439
+s2 range: -0.215 to 0.530
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000136
+token_weights nan: False
+t1 range: -0.180 to 0.443
+s2 range: -0.245 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.145 to 0.447
+s2 range: -0.224 to 0.534
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.161 to 0.445
+s2 range: -0.208 to 0.530
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.175 to 0.454
+s2 range: -0.225 to 0.534
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.160 to 0.445
+s2 range: -0.221 to 0.535
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.158 to 0.446
+s2 range: -0.229 to 0.522
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.181 to 0.447
+s2 range: -0.222 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.171 to 0.447
+s2 range: -0.222 to 0.529
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.154 to 0.443
+s2 range: -0.231 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.155 to 0.450
+s2 range: -0.214 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.145 to 0.446
+s2 range: -0.218 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.174 to 0.451
+s2 range: -0.222 to 0.529
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.163 to 0.449
+s2 range: -0.223 to 0.534
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.150 to 0.454
+s2 range: -0.243 to 0.531
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.162 to 0.452
+s2 range: -0.210 to 0.527
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.136 to 0.450
+s2 range: -0.233 to 0.534
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000157
+token_weights nan: False
+t1 range: -0.168 to 0.450
+s2 range: -0.218 to 0.524
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.165 to 0.452
+s2 range: -0.225 to 0.540
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.175 to 0.452
+s2 range: -0.252 to 0.526
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.155 to 0.451
+s2 range: -0.232 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.155 to 0.455
+s2 range: -0.233 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.134 to 0.448
+s2 range: -0.251 to 0.531
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.183 to 0.455
+s2 range: -0.248 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.157 to 0.456
+s2 range: -0.230 to 0.540
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.171 to 0.457
+s2 range: -0.226 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.163 to 0.455
+s2 range: -0.237 to 0.541
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.165 to 0.452
+s2 range: -0.205 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.161 to 0.459
+s2 range: -0.228 to 0.527
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.141 to 0.458
+s2 range: -0.230 to 0.524
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.164 to 0.460
+s2 range: -0.208 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.144 to 0.461
+s2 range: -0.237 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000149
+token_weights nan: False
+t1 range: -0.164 to 0.458
+s2 range: -0.263 to 0.541
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.169 to 0.459
+s2 range: -0.226 to 0.528
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.161 to 0.459
+s2 range: -0.217 to 0.543
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.133 to 0.460
+s2 range: -0.247 to 0.529
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.143 to 0.459
+s2 range: -0.239 to 0.531
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.161 to 0.464
+s2 range: -0.219 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.169 to 0.463
+s2 range: -0.273 to 0.526
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.173 to 0.463
+s2 range: -0.221 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000145
+token_weights nan: False
+t1 range: -0.156 to 0.464
+s2 range: -0.245 to 0.532
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.157 to 0.465
+s2 range: -0.235 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.162 to 0.464
+s2 range: -0.235 to 0.541
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000165
+token_weights nan: False
+t1 range: -0.174 to 0.467
+s2 range: -0.224 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.171 to 0.465
+s2 range: -0.239 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.187 to 0.463
+s2 range: -0.236 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.183 to 0.468
+s2 range: -0.227 to 0.535
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.170 to 0.468
+s2 range: -0.238 to 0.540
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.167 to 0.467
+s2 range: -0.232 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.144 to 0.467
+s2 range: -0.222 to 0.542
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.152 to 0.468
+s2 range: -0.228 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.145 to 0.465
+s2 range: -0.223 to 0.535
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.168 to 0.464
+s2 range: -0.208 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.177 to 0.468
+s2 range: -0.218 to 0.545
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.194 to 0.468
+s2 range: -0.216 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.174 to 0.469
+s2 range: -0.244 to 0.549
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.189 to 0.465
+s2 range: -0.226 to 0.543
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.164 to 0.472
+s2 range: -0.221 to 0.534
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.162 to 0.468
+s2 range: -0.222 to 0.535
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.169 to 0.469
+s2 range: -0.231 to 0.555
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.171 to 0.473
+s2 range: -0.221 to 0.551
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.162 to 0.471
+s2 range: -0.261 to 0.537
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.196 to 0.471
+s2 range: -0.237 to 0.546
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.143 to 0.472
+s2 range: -0.211 to 0.548
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000153
+token_weights nan: False
+t1 range: -0.169 to 0.475
+s2 range: -0.251 to 0.543
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.154 to 0.473
+s2 range: -0.225 to 0.536
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000146
+token_weights nan: False
+t1 range: -0.165 to 0.474
+s2 range: -0.223 to 0.551
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000155
+token_weights nan: False
+t1 range: -0.167 to 0.475
+s2 range: -0.237 to 0.543
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.155 to 0.474
+s2 range: -0.237 to 0.557
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.138 to 0.476
+s2 range: -0.227 to 0.533
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.160 to 0.478
+s2 range: -0.222 to 0.539
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.163 to 0.476
+s2 range: -0.218 to 0.546
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.164 to 0.479
+s2 range: -0.238 to 0.546
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.151 to 0.477
+s2 range: -0.239 to 0.549
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.163 to 0.475
+s2 range: -0.237 to 0.550
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.163 to 0.476
+s2 range: -0.239 to 0.557
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000163
+token_weights nan: False
+t1 range: -0.156 to 0.477
+s2 range: -0.247 to 0.545
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000161
+token_weights nan: False
+t1 range: -0.146 to 0.477
+s2 range: -0.230 to 0.550
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000148
+token_weights nan: False
+t1 range: -0.146 to 0.480
+s2 range: -0.227 to 0.549
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000160
+token_weights nan: False
+t1 range: -0.175 to 0.479
+s2 range: -0.242 to 0.555
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.147 to 0.485
+s2 range: -0.247 to 0.553
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000147
+token_weights nan: False
+t1 range: -0.167 to 0.483
+s2 range: -0.217 to 0.556
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000156
+token_weights nan: False
+t1 range: -0.149 to 0.473
+s2 range: -0.224 to 0.554
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000164
+token_weights nan: False
+t1 range: -0.143 to 0.480
+s2 range: -0.221 to 0.545
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000158
+token_weights nan: False
+t1 range: -0.189 to 0.481
+s2 range: -0.216 to 0.568
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.185 to 0.482
+s2 range: -0.235 to 0.549
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.158 to 0.483
+s2 range: -0.222 to 0.550
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.159 to 0.480
+s2 range: -0.230 to 0.553
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.160 to 0.482
+s2 range: -0.236 to 0.544
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.165 to 0.483
+s2 range: -0.229 to 0.548
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000150
+token_weights nan: False
+t1 range: -0.170 to 0.483
+s2 range: -0.228 to 0.559
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000151
+token_weights nan: False
+t1 range: -0.153 to 0.484
+s2 range: -0.232 to 0.547
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.141 to 0.481
+s2 range: -0.280 to 0.552
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.145 to 0.483
+s2 range: -0.216 to 0.558
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000154
+token_weights nan: False
+t1 range: -0.176 to 0.481
+s2 range: -0.241 to 0.554
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000162
+token_weights nan: False
+t1 range: -0.183 to 0.486
+s2 range: -0.222 to 0.565
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.143 to 0.483
+s2 range: -0.244 to 0.546
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000152
+token_weights nan: False
+t1 range: -0.132 to 0.485
+s2 range: -0.223 to 0.550
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000159
+token_weights nan: False
+t1 range: -0.171 to 0.488
+s2 range: -0.242 to 0.549
+teacher_targets nan: False
+teacher_targets range: 0.000000 to 1.000000
+student_probs nan: False
+student_probs min: 0.000146
+token_weights nan: False
+t1 range: -0.178 to 0.485
+s2 range: -0.215 to 0.551
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: False
+student_probs min: 0.000146
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+student_probs min: nan
+token_weights nan: False
+t1 range: nan to nan
+s2 range: nan to nan
+teacher_targets nan: True
+teacher_targets range: nan to nan
+student_probs nan: True
+slurmstepd: error: *** JOB 21714075 ON sdfampere035 CANCELLED AT 2026-02-24T13:25:28 ***

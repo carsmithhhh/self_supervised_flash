@@ -1,0 +1,66 @@
+# tsne_paths.yaml
+
+data_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/100k_ver1.npy
+
+checkpoints:
+######## K Study ##############
+  - name: BOTH
+    path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/mae_dinotuned_10k/checkpoint_epoch_35.pth
+    model:
+        num_prototypes: 1024
+        masking_ratio: 0.2
+
+#   - name: K256
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_K256/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 256
+#       masking_ratio: 0.6
+
+#   - name: K512
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_K512/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 512
+#       masking_ratio: 0.6
+
+#   - name: K1024
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_K1024/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 1024
+#       masking_ratio: 0.6
+
+#   - name: K2048
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_K2048/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 2048
+#       masking_ratio: 0.6
+    
+# ########## masking_ratio Study ###############
+#   - name: masking_ratio_0.2
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_M02/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 1024
+#       masking_ratio: 0.2
+
+#   - name: masking_ratio_0.3
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_M03/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 1024
+#       masking_ratio: 0.3
+    
+#   - name: masking_ratio_0.4
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_M04/checkpoint_epoch_45.pth
+#     model:
+#       num_prototypes: 1024
+#       masking_ratio: 0.4
+
+#   - name: masking_ratio_0.6
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_M06/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 1024
+#       masking_ratio: 0.6
+    
+#   - name: masking_ratio_0.7
+#     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_M07/checkpoint_epoch_50.pth
+#     model:
+#       num_prototypes: 1024
+#       masking_ratio: 0.7

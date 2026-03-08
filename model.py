@@ -8,7 +8,7 @@ import torch.optim as optim
 import sys
 import math
 
-from utils import *
+from pretraining.utils import *
 from torchaudio.models import Conformer
 
 class PositionalEncoding(nn.Module):
@@ -82,8 +82,14 @@ class MultiLevelTokenizer(nn.Module):
         return out
 
 # different defaults than flash_detection version
+'''
+model = ConformerModel(
+            num_prototypes=num_prototypes,
+            masking_ratio=masking_ratio,
+        ).to(device)
+'''
 class ConformerModel(nn.Module):
-    def __init__(self, in_channels=1, d_model=256, num_heads=8, num_layers=4, token_size=10, window_len = 8000, tokens='multi-level', kernel_sizes=[20, 50, 100, 400], ffn_factor=8, downsample='conv_mlp_lite', dropout=0.2):
+    def __init__(self, in_channels=1, d_model=256, num_heads=8, num_layers=4, token_size=10, window_len = 8000, tokens='multi-level', kernel_sizes=[20, 50, 100, 400], ffn_factor=8, downsample='conv_mlp_lite', dropout=0.2, num_prototypes=1024, dino_masking_ratio=0.3):
         super().__init__()
 
         self.d_model = d_model
@@ -94,8 +100,12 @@ class ConformerModel(nn.Module):
         self.kernel_sizes = kernel_sizes
 
         # For DINO
-        self.num_prototypes = 20
-        self.prototypes = nn.Parameter(torch.rand(self.d_model, self.num_prototypes))
+        self.num_prototypes = num_prototypes
+        self.dino_masking_ratio = dino_masking_ratio
+        print("num prototypes: ", self.num_prototypes)
+        print("dino masking ratio: ,", self.dino_masking_ratio)
+
+        self.prototypes = nn.Parameter(torch.rand(256, self.num_prototypes))
 
         if self.tokens == 'multi-level':
             self.tokenizer = MultiLevelTokenizer(
@@ -145,6 +155,18 @@ class ConformerModel(nn.Module):
         self.decoder_norm = nn.LayerNorm(self.d_decoder)
         self.reco_out = nn.Linear(self.d_decoder, token_size)
         
+        # TESTING 2.23 - DINO MLP Projection Head
+        self.dino_mlp = nn.Sequential(
+            nn.Linear(d_model, 512),
+            nn.GELU(),
+            nn.Linear(512, 512),
+            nn.GELU(),
+            nn.Linear(512, 256, bias=False),
+        )
+        self.dino_last = nn.Linear(256, 256, bias=False)
+        dino_params = sum(p.numel() for p in self.dino_mlp.parameters()) + sum(p.numel() for p in self.dino_last.parameters())
+        print(f"DINO projection head params: {dino_params:,}")
+        
         # Classification Head (2-layer MLP)
         self.class_l1 = nn.Conv1d(d_model, d_model // 2, 1)
         self.class_l2 = nn.Conv1d(d_model // 2, 1, 1)
@@ -165,13 +187,18 @@ class ConformerModel(nn.Module):
             x = self.positional_encoding(x) # [800, d_model, B]
             x = x.permute(1, 0, 2) 
 
-            x, _ = self.conformer(x, lengths) 
-
-            prototypes = F.normalize(self.prototypes, dim=0)
-            return x @ prototypes # logits over prototype classes for DINO
+            x, _ = self.conformer(x, lengths) # [batch_size, L, d_model]
+            x = self.dino_mlp(x)
+            x = F.normalize(x, dim=-1) # L2 norm before weight-normed layer
+            last_weight = F.normalize(self.dino_last.weight, dim=1)
+            x = F.linear(x, last_weight)
+            
+            prototypes = F.normalize(self.prototypes, dim=0) # Normalize prototype vectors
+            return x @ prototypes # logits over prototype classes for DINO for each token [B, L, n_prototypes]
 
         if mode == 'dino_pretraining' and masking == 'mask':
-            waveformMask = RandomMasking(masking_p=0.6, mode='dino')
+            #waveformMask = RandomMasking(masking_p=self.dino_masking_ratio, mode='dino')
+            waveformMask = RandomSpanMasking(masking_p=self.dino_masking_ratio, mean_span=5, mode='dino')
             _, x = waveformMask(x_tokens)
 
             x = x.permute(2, 0, 1) 
@@ -179,9 +206,13 @@ class ConformerModel(nn.Module):
             x = x.permute(1, 0, 2) 
 
             x, _ = self.conformer(x, lengths) 
+            x = self.dino_mlp(x)
+            x = F.normalize(x, dim=-1)
+            last_weight = F.normalize(self.dino_last.weight, dim=1)
+            x = F.linear(x, last_weight)
 
             prototypes = F.normalize(self.prototypes, dim=0)
-            return x @ prototypes # logits over prototype classes for DINO
+            return x @ prototypes # logits over prototype classes for DINO [B, L, n_prototypes]
 
         if mode == 'masked_reco':
             x = x_tokens.permute(2, 0, 1)
@@ -192,7 +223,8 @@ class ConformerModel(nn.Module):
             x_encoded, _ = self.conformer(x, lengths)       # [B, L, d_model]
 
             # Mask some tokens
-            waveformMask = RandomMasking(masking_p=0.75, mode='masked_reco')
+            #waveformMask = RandomMasking(masking_p=0.75, mode='masked_reco')
+            waveformMask = RandomSpanMasking(masking_p=0.75, mean_span=5, mode='masked_reco')
             x_masked, mask = waveformMask(x_encoded)
             mask = mask.type_as(x_masked)
             x_masked = x_masked * (1 - mask) + self.mask_token * mask

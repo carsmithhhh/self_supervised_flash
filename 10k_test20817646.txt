@@ -1,0 +1,10 @@
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /sdf/home/c/carsmith/.netrc.
+wandb: Currently logged in as: carsmith (carsmith-stanford-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 4qiepkm2
+wandb: Tracking run with wandb version 0.25.0
+wandb: Run data is saved locally in /sdf/home/c/carsmith/flash_reconstruction/self_supervised_flash/wandb/run-20260213_121345-4qiepkm2
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run prauc_dev
+wandb: ⭐️ View project at https://wandb.ai/carsmith-stanford-university/full_ssl_pretraining
+wandb: 🚀 View run at https://wandb.ai/carsmith-stanford-university/full_ssl_pretraining/runs/4qiepkm2
+slurmstepd: error: *** JOB 20817646 ON sdfampere004 CANCELLED AT 2026-02-13T13:13:48 DUE TO TIME LIMIT ***
