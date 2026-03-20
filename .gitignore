@@ -1,4 +1,5 @@
 # Checkpoints
+*.txt
 *.pt
 *.pth
 
