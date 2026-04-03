@@ -20,18 +20,24 @@ from tqdm import tqdm
 import os
 
 ######################## Settings ##################################
-CURRENT_CKPT_PATH = "/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_3mlp_100k/"
-SAVE_CKPT = False
+CURRENT_CKPT_PATH = "/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/mae_grid_16/"
+SAVE_CKPT = True
 
 os.makedirs(CURRENT_CKPT_PATH, exist_ok=True)
 
 ####################################################################
 
 def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, scheduler, 
-                    device, epochs=10, logger=None, use_dino=True, use_mae=True, scale_norm=5,
+                    device, epochs=10, logger=None, use_dino=False, use_mae=True, scale_norm=5,
                     token_size=10):
     
     # define dictionary to store training metrics
+    logger.config.update({
+        "decoder_factor": student.d_decoder_factor,
+        "decoder_depth": student.decoder_depth,
+        "mae_masking_ratio": student.mae_masking_ratio
+    })
+
     results = {
         'dino_loss': [],
         'mae_loss': [],
@@ -72,27 +78,34 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
 
         ############# TESTING VAL ################
         # Instantiate val optimizer with NEW HEAD
-#         head = DetectionMLP()
-#         total_head_params = sum(p.numel() for p in head.parameters())
-#         print(f"Total number of parameters: {total_head_params:,}")
+        # head = DetectionMLP()
+        # total_head_params = sum(p.numel() for p in head.parameters())
+        # print(f"Total number of parameters: {total_head_params:,}")
         
-#         val_optimizer = torch.optim.AdamW(head.parameters(), lr=1e-3, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)
-#         val_epochs = 1
+        # val_optimizer = torch.optim.AdamW(head.parameters(), lr=1e-3, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)
+        # val_epochs = 1
 
-#         val_results = validate(student, head, val_loader, val_optimizer, scale_norm, val_epochs, device, logger)
+        # val_results = validate(student, head, val_loader, val_optimizer, scale_norm, val_epochs, device, logger)
+        # student.train()
+        # for param in student.parameters():
+        #     param.requires_grad = True
 #         return
         ################################################
        
         train_progress = tqdm(train_loader, desc=f"Epoch {epoch+1}/{epochs}", leave=False, position=0, disable=True)
 
         for i, (data, _, _, _, _, _, token_weights) in enumerate(train_progress):
+            student.train()
+            for param in student.parameters():
+                param.requires_grad = True
+
             optimizer.zero_grad(set_to_none=True)
             data, token_weights = data.to(device), token_weights.to(device)
             data = torch.arcsinh(data / scale_norm)
 
             # Dino forward pass
             ### TESTING 2.23 -> Removing symmetric loss, only student sees masked waveforms
-            d_loss = 0
+            d_loss = torch.tensor(0.0, device=device)
             temp_teacher=0.0
             if use_dino:
                 s2 = student(data, mode='dino_pretraining', masking='mask')
@@ -128,15 +141,6 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
                     print(f"  t1 range: {t1.min():.3f} to {t1.max():.3f}")
                     print(f"  s2 range: {s2.min():.3f} to {s2.max():.3f}")
                 
-                # Monitoring NaNs
-                # with torch.no_grad():
-                #     print(f"t1 range: {t1.min():.3f} to {t1.max():.3f}")
-                #     print(f"s2 range: {s2.min():.3f} to {s2.max():.3f}")
-                #     print(f"teacher_targets nan: {torch.isnan(teacher_targets).any()}")
-                #     print(f"teacher_targets range: {teacher_targets.min():.6f} to {teacher_targets.max():.6f}")
-                #     print(f"student_probs nan: {torch.isnan(student_probs).any()}")
-                #     print(f"student_probs min: {student_probs.min():.6f}")
-                #     print(f"token_weights nan: {torch.isnan(token_weights).any()}")
 
                 # Use log_probs (numerically stable) instead of log(probs)
                 # Clamp teacher_targets to avoid log(0)
@@ -171,13 +175,15 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
                 #         center = momentum * center + (1 - momentum) * batch_mean # old update without warmup that would be applied every epoch
             
             # MAE forward pass
-            masked_loss = 0
+            masked_loss = torch.tensor(0.0, device=device)
             if use_mae:
-                x_recon, target_recon, mask = student(data, mode='masked_reco')
-                mask_per_token = mask.mean(dim=-1)
-                mask_wave = mask_per_token.repeat_interleave(token_size, dim=1).unsqueeze(1)
+                x_recon, target_recon, mask = student(data, mode='masked_reco') # mask: [B, L_tokens], 1=masked, 0=visible
+
+                # Upsample token mask to waveform space
+                mask_wave = mask.unsqueeze(1).repeat_interleave(token_size, dim=-1)  # [B, 1, L_waveform]
                 token_weights_wave = token_weights.repeat_interleave(token_size, dim=1).unsqueeze(1)
 
+                # Only compute loss on masked positions
                 reco_error = ((x_recon - target_recon) ** 2) * mask_wave * token_weights_wave
                 masked_loss = reco_error.sum() / (mask_wave * token_weights_wave).sum().clamp(min=1)
                 
@@ -242,7 +248,7 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
 
             # Log every 10 iterations
 
-            if (i % 10) == 0 and logger is not None:
+            if (i % 50) == 0 and logger is not None:
                 # Computing DINO prototype usage for tuning
                 if use_dino:
                     # Entropy of student and teacher distributions
@@ -303,7 +309,7 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
                 scheduler.step()
 
         # Save periodic checkpoint
-        if SAVE_CKPT and CURRENT_CKPT_PATH and (epoch + 1) % 5 == 0:
+        if SAVE_CKPT and CURRENT_CKPT_PATH and (epoch + 1) % 1 == 0:
             torch.save({
                 'epoch': epoch,
                 'backbone_state_dict': student.state_dict(),

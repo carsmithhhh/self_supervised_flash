@@ -6,6 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import torch
 import time
+import pickle
 from tqdm import tqdm, trange
 import os
 from pathlib import Path
@@ -29,7 +30,7 @@ pmt_ids = torch.zeros(nphotons, dtype=torch.int64)
 
 arrival_times = torch.zeros(nphotons, dtype=torch.int64) + 1000 # units of 1/10 ns
 wf = sim.gen_waveform(mode='precise', pmt_ids=pmt_ids, arrival_times=arrival_times, n_pmts=1)
-output, _ = sim(wf.to(device))
+output, _ = sim(wf.to(device), combined=True, stochastic_gain=False, dark_rate=False)
 output = output.detach().cpu().numpy()
 single_phot_amplitude = output.min()
 print("SER Amplitude: ", single_phot_amplitude)
@@ -79,7 +80,7 @@ def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim
         # Generate waveform
         wf = sim.gen_waveform(mode='precise', pmt_ids=pmt_ids, 
                               arrival_times=arrival_times_tensor, n_pmts=1)
-        output, info = sim(wf.to(device))
+        output, info = sim(wf.to(device), combined=True, stochastic_gain=True, dark_rate=True)
         
         # Calculate longest delayed photon in each flash
         per_flash_latest_phot = []
@@ -118,9 +119,8 @@ def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim
     
     return results
 
-
 # Main Data Production
-dataset_sizes = [10000, 100000, 500000, 1000000]
+dataset_sizes = [500000, 1000000]
 BATCH_SIZE = 32  # Process 32 waveforms per GPU batch
 MAX_HITS = 8
 LABELS_PER_WF = 800
@@ -128,7 +128,7 @@ LABELS_PER_WF = 800
 for d_size in dataset_sizes:
     print(f"Generating dataset with {d_size} waveforms...")
 
-    PATH_TO_SAVE = f'/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/{d_size}_ver2.npy'
+    PATH_TO_SAVE = f'/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/{d_size}_ver3.npy'
     Path(PATH_TO_SAVE).parent.mkdir(parents=True, exist_ok=True)
     
     sim_waveforms = []
@@ -144,7 +144,7 @@ for d_size in dataset_sizes:
         # Pre-generate parameters for the first batch while waiting for GPU
         param_futures = []
         
-        for batch_idx in trange(num_batches, desc='Processing batches'):
+        for batch_idx in trange(num_batches, desc='Processing batches', disable=True):
             batch_size_actual = min(BATCH_SIZE, d_size - batch_idx * BATCH_SIZE)
             
             # Submit next batch parameter generation
@@ -188,11 +188,15 @@ for d_size in dataset_sizes:
     
     # Save dataset
     data = {}
-    data['waveforms'] = sim_waveforms
-    data['arrival_times'] = per_wf_arrival_times
-    data['num_photons'] = per_wf_num_photons
-    data['token_labels'] = per_wf_labels
-    data['last_phot_arrival'] = per_wf_latest_photon_times
-    np.save(PATH_TO_SAVE, data, allow_pickle=True)
+    data['waveforms'] = [w.tolist() for w in sim_waveforms]
+    data['arrival_times'] = [a.tolist() for a in per_wf_arrival_times]
+    data['num_photons'] = [n.tolist() for n in per_wf_num_photons]
+    data['token_labels'] = [l.tolist() for l in per_wf_labels]
+    data['last_phot_arrival'] = [l.tolist() for l in per_wf_latest_photon_times]
+
+    import pickle
+    with open(PATH_TO_SAVE, 'wb') as f:
+        pickle.dump(data, f, protocol=4)
+        
     print(f"Saved dataset to {PATH_TO_SAVE}")
 

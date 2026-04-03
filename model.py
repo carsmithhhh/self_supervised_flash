@@ -89,15 +89,24 @@ model = ConformerModel(
         ).to(device)
 '''
 class ConformerModel(nn.Module):
-    def __init__(self, in_channels=1, d_model=256, num_heads=8, num_layers=4, token_size=10, window_len = 8000, tokens='multi-level', kernel_sizes=[20, 50, 100, 400], ffn_factor=8, downsample='conv_mlp_lite', dropout=0.2, num_prototypes=1024, dino_masking_ratio=0.3):
+    def __init__(self, in_channels=1, d_model=256, num_heads=8, num_layers=4, token_size=10, window_len = 8000, tokens='multi-level', 
+                 kernel_sizes=[20, 50, 100, 400], ffn_factor=8, downsample='conv_mlp_lite', dropout=0.2, num_prototypes=1024, dino_masking_ratio=0.3,
+                 d_decoder_factor = 4, mae_masking_ratio=0.5, decoder_depth=2):
         super().__init__()
 
         self.d_model = d_model
-        self.d_decoder = d_model // 4
+        self.d_decoder_factor = d_decoder_factor
+        self.decoder_depth = decoder_depth
         self.window_len = window_len
         self.token_size = token_size
         self.tokens = tokens
         self.kernel_sizes = kernel_sizes
+        self.mae_masking_ratio = mae_masking_ratio
+
+        # For hyperparameter tuning
+        print("mae_masking_ratio: ", self.mae_masking_ratio)
+        print("decoder_depth: ", self.decoder_depth)
+        print("decoder_hidden_dim_factor (d_model // x): ", self.d_decoder_factor)
 
         # For DINO
         self.num_prototypes = num_prototypes
@@ -128,32 +137,21 @@ class ConformerModel(nn.Module):
         # For Masked Reconstruction
         self.mask_token = nn.Parameter(torch.zeros(1, 1, d_model))
         nn.init.trunc_normal_(self.mask_token, std=0.02)
-        self.enc_to_dec = nn.Linear(d_model, self.d_decoder) # project from encoder channel dim to decoder channel dim
+        self.enc_to_dec = nn.Linear(d_model, self.d_model // self.d_decoder_factor) # project from encoder channel dim to decoder channel dim
         
-        self.positional_encoding_dec = PositionalEncoding(d_model=self.d_decoder, max_len=window_len // token_size)
+        self.positional_encoding_dec = PositionalEncoding(d_model=self.d_model // self.d_decoder_factor, max_len=window_len // token_size)
 
-        ### OLD - TransformerDecoder Based, No Bidirectional Attention
-        # decoder_layer = nn.TransformerDecoderLayer(
-        #     d_model=self.d_decoder,
-        #     nhead=4,
-        #     dim_feedforward=self.d_decoder * 4,
-        #     dropout=dropout,
-        #     batch_first=True,
-        # )
-        # self.decoder = nn.TransformerDecoder(decoder_layer, num_layers=2)
-        # self.decoder_norm = nn.LayerNorm(self.d_decoder)
-        # self.reco_out = nn.Linear(self.d_decoder, token_size)
         ##### NEW - Transformer Encoder Reco Head
         decoder_layer = nn.TransformerEncoderLayer(
-            d_model=self.d_decoder,
+            d_model= self.d_model // self.d_decoder_factor,
             nhead=4,
-            dim_feedforward=self.d_decoder * 4,
+            dim_feedforward= (self.d_model // self.d_decoder_factor) * 4,
             dropout=dropout,
             batch_first=True,
         )
-        self.decoder = nn.TransformerEncoder(decoder_layer, num_layers=2)
-        self.decoder_norm = nn.LayerNorm(self.d_decoder)
-        self.reco_out = nn.Linear(self.d_decoder, token_size)
+        self.decoder = nn.TransformerEncoder(decoder_layer, num_layers=self.decoder_depth)
+        self.decoder_norm = nn.LayerNorm(self.d_model // self.d_decoder_factor)
+        self.reco_out = nn.Linear(self.d_model // self.d_decoder_factor, token_size)
         
         # TESTING 2.23 - DINO MLP Projection Head
         self.dino_mlp = nn.Sequential(
@@ -217,37 +215,37 @@ class ConformerModel(nn.Module):
         if mode == 'masked_reco':
             x = x_tokens.permute(2, 0, 1)
             x = self.positional_encoding(x)
-            x = x.permute(1, 0, 2)
+            x = x.permute(1, 0, 2) # [B, L, d_model]
 
-            # Encode ALL tokens
-            x_encoded, _ = self.conformer(x, lengths)       # [B, L, d_model]
+            # Mask some tokens before encoding
+            waveformMask = RandomSpanMasking(masking_p=self.mae_masking_ratio, mean_span=5, mode='masked_reco')
+            mask = waveformMask.mask_tokens(B, L_tokens, device=x.device)  # [B, L_tokens]
 
-            # Mask some tokens
-            #waveformMask = RandomMasking(masking_p=0.75, mode='masked_reco')
-            waveformMask = RandomSpanMasking(masking_p=0.75, mean_span=5, mode='masked_reco')
-            x_masked, mask = waveformMask(x_encoded)
-            mask = mask.type_as(x_masked)
-            x_masked = x_masked * (1 - mask) + self.mask_token * mask
+            # Keep only visible tokens for the encoder
+            x_visible, visible_idx, vis_lengths = tokens_to_visible(x, mask)
 
-            x_dec_proj = self.enc_to_dec(x_masked)                 # [B, 800, d_decoder]
-            x_full = self.enc_to_dec(x_encoded)
+            # Encode only visible tokens
+            x_encoded, _ = self.conformer(x_visible, vis_lengths)  # Conformer respects padding via lengths
 
-            # Use embeddings of all tokens as memory for decoder
-            x_dec = x_dec_proj.permute(1, 0, 2)                    # [L, B, d_decoder)
-            x_dec = self.positional_encoding_dec(x_dec)            
+            # Reconstruct full sequence for decoder: visible encoded + mask tokens
+            x_full = tokens_to_full(x_encoded, mask, self.mask_token, visible_idx, vis_lengths)  # [B, L, d_model]
 
-            x_full = x_full.permute(1, 0, 2)
-            x_dec = self.decoder(x_dec)             # [L, B, d_decoder]
+            # Decoder
+            x_dec_proj = self.enc_to_dec(x_full)                   # [B, L, d_decoder] — full sequence, not x_masked
+
+            x_dec = x_dec_proj.permute(1, 0, 2)                    # [L, B, d_decoder]
+            x_dec = self.positional_encoding_dec(x_dec)
+            x_dec = x_dec.permute(1, 0, 2)                         # [B, L, d_decoder]
+
+            x_dec = self.decoder(x_dec)
             x_dec = self.decoder_norm(x_dec)
             x_recon_tokens = self.reco_out(x_dec)                  # [L, B, token_size]
 
-            x_recon_tokens = x_recon_tokens.permute(1, 0, 2)  # [B, L, token_size]
-            B, L, token_size = x_recon_tokens.shape
-            L_target = L * token_size
-            x_recon = x_recon_tokens.reshape(B, 1, L_target)  # [B, 1, L_target]
-            
-            target = data # [B, 1, L]
-            
+            L, B, token_size = x_recon_tokens.shape
+            x_recon = x_recon_tokens.reshape(B, 1, L * token_size) # [B, 1, L_target]
+
+            target = data
+
             return x_recon, target, mask
 
         if mode == 'just_embeddings':
@@ -259,7 +257,7 @@ class ConformerModel(nn.Module):
             return x
                 
         elif mode == 'finetuning':
-            x = self.upsample(x_tokens)        # [B, d_model, 8000]
+            x = self.upsample(x_tokens)    # [B, d_model, 8000]
             x = x.permute(0, 2, 1)         # [B, d_model, 80]
             x = F.interpolate(x, size=8000, mode="linear", align_corners=False)
     
@@ -408,3 +406,35 @@ class HybridHead(nn.Module):
         reg_logits = self.reg_head(x_up)      # (batch, 1, seq_len * 10)
         
         return class_logits, reg_logits
+
+
+# Helpers for MAE
+def tokens_to_visible(x, mask):
+    """
+    x:    [B, L, d_model]
+    mask: [B, L], 1 = masked, 0 = visible
+    Returns:
+        x_visible:    [B, L_vis_max, d_model]  (padded)
+        visible_idx:  list of [L_vis_b] tensors per batch item
+        vis_lengths:  [B] actual visible length per item (for Conformer)
+    """
+    B, L, D = x.shape
+    visible_idx = [(mask[b] == 0).nonzero(as_tuple=True)[0] for b in range(B)]
+    vis_lengths = torch.tensor([idx.size(0) for idx in visible_idx], device=x.device)
+    L_vis_max = vis_lengths.max().item()
+
+    x_visible = torch.zeros(B, L_vis_max, D, device=x.device, dtype=x.dtype)
+    for b in range(B):
+        n = vis_lengths[b].item()
+        x_visible[b, :n] = x[b, visible_idx[b]]
+
+    return x_visible, visible_idx, vis_lengths
+
+def tokens_to_full(x_encoded, mask, mask_token, visible_idx, vis_lengths):
+    B, L = mask.shape
+    D = x_encoded.size(-1)
+    x_full = mask_token.expand(B, L, D).clone()
+    for b in range(B):
+        n = vis_lengths[b].item()
+        x_full[b, visible_idx[b]] = x_encoded[b, :n]  # only take non-padded
+    return x_full

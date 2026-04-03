@@ -5,7 +5,7 @@ data_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_s
 checkpoints:
 ######## K Study ##############
   - name: BOTH
-    path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/mae_dinotuned_10k/checkpoint_epoch_35.pth
+    path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/mae_grid_15/checkpoint_epoch_3.pth
     model:
         num_prototypes: 1024
         masking_ratio: 0.2

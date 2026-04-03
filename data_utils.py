@@ -247,58 +247,58 @@ def labelled_collate_fn(norm):
 
 
 # NOT used as of 2.27 - new implementation in full_ssl_run.py
-def make_wf_dataloaders(path, batch_size=25, val_ratio=0.1, test_ratio=0.0, generator=None, balanced=False, norm=True):
+# def make_wf_dataloaders(path, batch_size=25, val_ratio=0.1, test_ratio=0.0, generator=None, balanced=False, norm=True):
     
-    load_wfs = np.load(path, allow_pickle=True)
-    full_data = load_wfs.item()
+#     load_wfs = np.load(path, allow_pickle=True)
+#     full_data = load_wfs.item()
 
-    if balanced:
-        dataset = BalancedWaveformDataset(full_data)
-        collate_func = labelled_collate_fn(norm)
-    else:
-        dataset = WaveformDataset(full_data)
-        collate_func = labelled_collate_fn(norm)
+#     if balanced:
+#         dataset = BalancedWaveformDataset(full_data)
+#         collate_func = labelled_collate_fn(norm)
+#     else:
+#         dataset = WaveformDataset(full_data)
+#         collate_func = labelled_collate_fn(norm)
 
-    g = generator
+#     g = generator
 
-    total_size = len(dataset)
-    val_size = int(total_size * val_ratio)
-    test_size = int(total_size * test_ratio)
-    train_size = total_size - val_size - test_size
-    train_dataset, val_dataset, test_dataset = random_split(dataset, [train_size, val_size, test_size], generator=g)
+#     total_size = len(dataset)
+#     val_size = int(total_size * val_ratio)
+#     test_size = int(total_size * test_ratio)
+#     train_size = total_size - val_size - test_size
+#     train_dataset, val_dataset, test_dataset = random_split(dataset, [train_size, val_size, test_size], generator=g)
 
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=batch_size,
-        shuffle=True,
-        generator=g,
-        collate_fn=collate_func,
-        num_workers=0,
-        pin_memory=False,
-        drop_last=False
-    )
+#     train_loader = DataLoader(
+#         train_dataset,
+#         batch_size=batch_size,
+#         shuffle=True,
+#         generator=g,
+#         collate_fn=collate_func,
+#         num_workers=0,
+#         pin_memory=False,
+#         drop_last=False
+#     )
     
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        collate_fn=collate_func,
-        num_workers=0,
-        pin_memory=False,
-        drop_last=False
-    )
+#     val_loader = DataLoader(
+#         val_dataset,
+#         batch_size=batch_size,
+#         shuffle=False,
+#         collate_fn=collate_func,
+#         num_workers=0,
+#         pin_memory=False,
+#         drop_last=False
+#     )
     
-    test_loader = DataLoader(
-        test_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        collate_fn=collate_func,
-        num_workers=0,
-        pin_memory=False,
-        drop_last=False
-    )
+#     test_loader = DataLoader(
+#         test_dataset,
+#         batch_size=batch_size,
+#         shuffle=False,
+#         collate_fn=collate_func,
+#         num_workers=0,
+#         pin_memory=False,
+#         drop_last=False
+#     )
 
-    return train_loader, val_loader, test_loader
+#     return train_loader, val_loader, test_loader
 
 
 class RandomMasking:
@@ -345,6 +345,9 @@ class RandomSpanMasking:
         return mask
 
     def __call__(self, waveform_batch):
+        """DINO mode: expects [B, C, L], returns (masked_input, mask) as before."""
+        assert self.mode == 'dino', \
+            "Use .mask_tokens(B, L, device) for MAE token-space masking."
         B, C, L = waveform_batch.shape
         target_masked = int(self.masking_p * L)
         geometric_p = 1.0 / self.mean_span
@@ -355,13 +358,67 @@ class RandomSpanMasking:
                 range(B)
             ))
 
-        mask = np.stack(masks)  # (B, L)
+        mask = np.stack(masks)
         mask = torch.from_numpy(mask).to(waveform_batch.device)
         mask = mask.unsqueeze(1).expand(-1, C, -1)
+        return waveform_batch, waveform_batch * (~mask)
 
-        if self.mode == 'dino':
-            return waveform_batch, waveform_batch * (~mask)
-        elif self.mode == 'masked_reco':
-            return waveform_batch * (~mask), mask
-        else:
-            raise ValueError(f"Unknown mode: {self.mode}")
+    def mask_tokens(self, B, L, device):
+        """MAE mode: operates directly in token space. Returns [B, L] float mask, 1=masked."""
+        target_masked = int(self.masking_p * L)
+        geometric_p = 1.0 / self.mean_span
+
+        with ThreadPoolExecutor() as executor:
+            masks = list(executor.map(
+                lambda _: self._mask_single(L, target_masked, geometric_p),
+                range(B)
+            ))
+
+        mask = np.stack(masks)                              # [B, L]
+        mask = torch.from_numpy(mask).float().to(device)   # [B, L]
+        return mask
+# class RandomSpanMasking:
+#     def __init__(self, masking_p, mean_span=5, mode='dino'):
+#         self.masking_p = masking_p
+#         self.mode = mode
+#         self.mean_span = mean_span
+
+#     def _mask_single(self, L, target_masked, geometric_p):
+#         mask = np.zeros(L, dtype=bool)
+#         n_masked = 0
+#         while n_masked < target_masked:
+#             l = np.random.geometric(geometric_p)
+#             l = min(l, target_masked - n_masked)
+#             unmasked_positions = np.where(~mask)[0]
+#             valid_starts = [
+#                 pos for pos in unmasked_positions
+#                 if pos + l <= L and not mask[pos:pos + l].any()
+#             ]
+#             if not valid_starts:
+#                 break
+#             start = valid_starts[np.random.randint(len(valid_starts))]
+#             mask[start:start + l] = True
+#             n_masked += l
+#         return mask
+
+#     def __call__(self, waveform_batch):
+#         B, C, L = waveform_batch.shape
+#         target_masked = int(self.masking_p * L)
+#         geometric_p = 1.0 / self.mean_span
+
+#         with ThreadPoolExecutor() as executor:
+#             masks = list(executor.map(
+#                 lambda _: self._mask_single(L, target_masked, geometric_p),
+#                 range(B)
+#             ))
+
+#         mask = np.stack(masks)  # (B, L)
+#         mask = torch.from_numpy(mask).to(waveform_batch.device)
+#         mask = mask.unsqueeze(1).expand(-1, C, -1)
+
+#         if self.mode == 'dino':
+#             return waveform_batch, waveform_batch * (~mask)
+#         elif self.mode == 'masked_reco':
+#             return waveform_batch * (~mask), mask
+#         else:
+#             raise ValueError(f"Unknown mode: {self.mode}")
