@@ -1,9 +1,0 @@
-wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /sdf/home/c/carsmith/.netrc.
-wandb: Currently logged in as: carsmith (carsmith-stanford-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
-wandb: Tracking run with wandb version 0.25.0
-wandb: Run data is saved locally in /sdf/home/c/carsmith/flash_reconstruction/self_supervised_flash/wandb/run-20260220_101907-22hy53b8
-wandb: Run `wandb offline` to turn off syncing.
-wandb: Syncing run MAE_DINOtuned_100k
-wandb: ⭐️ View project at https://wandb.ai/carsmith-stanford-university/DINO_tune
-wandb: 🚀 View run at https://wandb.ai/carsmith-stanford-university/DINO_tune/runs/22hy53b8
-slurmstepd: error: *** JOB 21502106 ON sdfampere016 CANCELLED AT 2026-02-20T22:18:42 DUE TO TIME LIMIT ***

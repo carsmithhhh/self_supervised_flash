@@ -1,14 +1,16 @@
 # tsne_paths.yaml
 
-data_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/100k_ver1.npy
+data_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/100000_ver3.npy
 
 checkpoints:
 ######## K Study ##############
-  - name: BOTH
-    path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/mae_grid_15/checkpoint_epoch_3.pth
+  - name: inspect_mask_debug6_epoch8
+    path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/debug_6/checkpoint_epoch_8.pth
     model:
         num_prototypes: 1024
-        masking_ratio: 0.2
+        masking_ratio: 0.5
+        decoder_depth: 4
+        decoder_factor: 4
 
 #   - name: K256
 #     path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/dino_10k_K256/checkpoint_epoch_50.pth

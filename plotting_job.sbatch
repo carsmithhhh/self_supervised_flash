@@ -16,4 +16,4 @@ export SINGULARITY_IMAGE_PATH=/sdf/group/neutrino/images/develop.sif
 singularity exec --nv -B /sdf,/fs,/sdf/scratch,/lscratch \
     $SINGULARITY_IMAGE_PATH \
     /sdf/group/neutrino/carsmith/miniconda3/envs/flash_ssl/bin/python \
-    evaluate_plots/tsne_embeddings.py
+    evaluate/tsne_embeddings.py

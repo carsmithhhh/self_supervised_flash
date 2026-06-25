@@ -1,0 +1,111 @@
+checkpoints:
+
+  # - name: depths_2
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_2/
+  #   model:
+  #     mae_masking_ratio: 0.5
+  #     num_layers: 6     # encoder
+  #     d_model: 120      # encoder
+  #     num_heads: 6      # encoder
+  #     decoder_depth: 2
+  #     d_decoder_factor: 1
+  #     n_decoder_heads: 6
+
+  # - name: depths_3
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_3/
+  #   model:
+  #     mae_masking_ratio: 0.7
+  #     num_layers: 12
+  #     d_model: 120
+  #     num_heads: 6 
+  #     decoder_depth: 2
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6
+
+  # - name: depths_4
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_4/
+  #   model:
+  #     mae_masking_ratio: 0.6
+  #     num_layers: 6
+  #     d_model: 90
+  #     num_heads: 6 
+  #     decoder_depth: 2
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6
+
+  # - name: depths_5
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_5/
+  #   model:
+  #     mae_masking_ratio: 0.7
+  #     num_layers: 12
+  #     d_model: 120
+  #     num_heads: 6 
+  #     decoder_depth: 6
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6
+
+  - name: depths_6
+    dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_6/
+    model:
+      mae_masking_ratio: 0.7
+      num_layers: 6
+      d_model: 198
+      num_heads: 6
+      decoder_depth: 4
+      d_decoder_factor: 1 
+      n_decoder_heads: 6
+
+  # - name: depths_7
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_7/
+  #   model:
+  #     mae_masking_ratio: 0.5
+  #     num_layers: 12
+  #     d_model: 198
+  #     num_heads: 6
+  #     decoder_depth: 2
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6
+
+  - name: depths_8
+    dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_8/
+    model:
+      mae_masking_ratio: 0.8
+      num_layers: 12
+      d_model: 198
+      num_heads: 6
+      decoder_depth: 4
+      d_decoder_factor: 1 
+      n_decoder_heads: 6
+
+  # - name: depths_9
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_9/
+  #   model:
+  #     mae_masking_ratio: 0.7
+  #     num_layers: 10
+  #     d_model: 120
+  #     num_heads: 6
+  #     decoder_depth: 4
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6
+
+  # - name: depths_10
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_10/
+  #   model:
+  #     mae_masking_ratio: 0.7
+  #     num_layers: 8
+  #     d_model: 198
+  #     num_heads: 6
+  #     decoder_depth: 2
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6
+
+  # - name: depths_11
+  #   dir_path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_11/
+  #   model:
+  #     mae_masking_ratio: 0.7
+  #     num_layers: 12
+  #     d_model: 120
+  #     num_heads: 6
+  #     decoder_depth: 4
+  #     d_decoder_factor: 1 
+  #     n_decoder_heads: 6

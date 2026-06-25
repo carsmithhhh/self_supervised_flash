@@ -1,11 +1,6 @@
-import os
-from tqdm import tqdm
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import torch.optim as optim
-import sys
 import math
 
 from pretraining.utils import *
@@ -40,10 +35,9 @@ class MultiLevelTokenizer(nn.Module):
             stride: how many samples = 100 ns (controls downsampling rate)
         """
         super().__init__()
-        num_tokens = window_len // token_size
         
         self.convs = nn.ModuleList([
-            nn.Conv1d(in_channels=in_channels, 
+            3onv1d(in_channels=in_channels, 
                       out_channels=hidden_dim, 
                       kernel_size=k, 
                       stride=1, 
@@ -72,10 +66,10 @@ class MultiLevelTokenizer(nn.Module):
         conv_outs = []
         for conv in self.convs:
             feat = F.relu(conv(x))         # (B, d_model, 8000)
-            feat = self.downsample(feat)   # [B, 80, d_model]
+            feat = self.downsample(feat)   # [B, 800, d_model]
             conv_outs.append(feat)
 
-        out = torch.cat(conv_outs, dim=1)  # (B, d_model * n_kernels, 80)
+        out = torch.cat(conv_outs, dim=1)  # (B, d_model * n_kernels, 800)
         out = self.proj(out)
         out = F.layer_norm(out, out.shape[-2:]) # TESTING LAYERNORM HERE - NEW 11.7
  
@@ -91,7 +85,7 @@ model = ConformerModel(
 class ConformerModel(nn.Module):
     def __init__(self, in_channels=1, d_model=256, num_heads=8, num_layers=4, token_size=10, window_len = 8000, tokens='multi-level', 
                  kernel_sizes=[20, 50, 100, 400], ffn_factor=8, downsample='conv_mlp_lite', dropout=0.2, num_prototypes=1024, dino_masking_ratio=0.3,
-                 d_decoder_factor = 4, mae_masking_ratio=0.5, decoder_depth=2):
+                 d_decoder_factor = 1, mae_masking_ratio=0.5, decoder_depth=2, n_decoder_heads=6):
         super().__init__()
 
         self.d_model = d_model
@@ -102,11 +96,14 @@ class ConformerModel(nn.Module):
         self.tokens = tokens
         self.kernel_sizes = kernel_sizes
         self.mae_masking_ratio = mae_masking_ratio
+        self.n_decoder_heads = n_decoder_heads
 
         # For hyperparameter tuning
         print("mae_masking_ratio: ", self.mae_masking_ratio)
         print("decoder_depth: ", self.decoder_depth)
         print("decoder_hidden_dim_factor (d_model // x): ", self.d_decoder_factor)
+        print("embedding dim: ", self.d_model)
+        print("encoder depth: ", num_layers)
 
         # For DINO
         self.num_prototypes = num_prototypes
@@ -141,10 +138,9 @@ class ConformerModel(nn.Module):
         
         self.positional_encoding_dec = PositionalEncoding(d_model=self.d_model // self.d_decoder_factor, max_len=window_len // token_size)
 
-        ##### NEW - Transformer Encoder Reco Head
         decoder_layer = nn.TransformerEncoderLayer(
             d_model= self.d_model // self.d_decoder_factor,
-            nhead=4,
+            nhead=self.n_decoder_heads,
             dim_feedforward= (self.d_model // self.d_decoder_factor) * 4,
             dropout=dropout,
             batch_first=True,
@@ -152,7 +148,10 @@ class ConformerModel(nn.Module):
         self.decoder = nn.TransformerEncoder(decoder_layer, num_layers=self.decoder_depth)
         self.decoder_norm = nn.LayerNorm(self.d_model // self.d_decoder_factor)
         self.reco_out = nn.Linear(self.d_model // self.d_decoder_factor, token_size)
-        
+
+        decoder_params = sum(p.numel() for p in self.decoder.parameters())
+        print(f"MAE decoder params: {decoder_params:,}")
+
         # TESTING 2.23 - DINO MLP Projection Head
         self.dino_mlp = nn.Sequential(
             nn.Linear(d_model, 512),
@@ -223,7 +222,9 @@ class ConformerModel(nn.Module):
 
             # Keep only visible tokens for the encoder
             x_visible, visible_idx, vis_lengths = tokens_to_visible(x, mask)
-
+            # 4.08 - DEBUG MASKING 
+            # return data, x_visible, visible_idx, vis_lengths
+            
             # Encode only visible tokens
             x_encoded, _ = self.conformer(x_visible, vis_lengths)  # Conformer respects padding via lengths
 
@@ -239,9 +240,9 @@ class ConformerModel(nn.Module):
 
             x_dec = self.decoder(x_dec)
             x_dec = self.decoder_norm(x_dec)
-            x_recon_tokens = self.reco_out(x_dec)                  # [L, B, token_size]
+            x_recon_tokens = self.reco_out(x_dec)                  # [B, L, token_size]
 
-            L, B, token_size = x_recon_tokens.shape
+            B, L, token_size = x_recon_tokens.shape
             x_recon = x_recon_tokens.reshape(B, 1, L * token_size) # [B, 1, L_target]
 
             target = data

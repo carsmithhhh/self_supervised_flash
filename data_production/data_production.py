@@ -49,7 +49,7 @@ def generate_waveform_params(max_hits=8, labels_per_waveform=800):
         'arrival_times': arrival_times
     }
 
-def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim_downsample):
+def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim_downsample, return_info=False):
     """Process a batch of waveform parameters through the simulator
     
     Args:
@@ -63,6 +63,7 @@ def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim
         results: list of dicts with outputs and metadata
     """
     results = []
+    infos = [] # will be a list of dicts
     
     for params in batch_params:
         nhits = params['nhits']
@@ -81,6 +82,7 @@ def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim
         wf = sim.gen_waveform(mode='precise', pmt_ids=pmt_ids, 
                               arrival_times=arrival_times_tensor, n_pmts=1)
         output, info = sim(wf.to(device), combined=True, stochastic_gain=True, dark_rate=True)
+        infos.append(info)
         
         # Calculate longest delayed photon in each flash
         per_flash_latest_phot = []
@@ -117,10 +119,13 @@ def process_waveform_batch(sim, device, batch_params, single_phot_amplitude, sim
             'latest_photon_times': np.array(per_flash_latest_phot)
         })
     
-    return results
+    if return_info:
+        return results, infos
+    else:
+        return results
 
 # Main Data Production
-dataset_sizes = [500000, 1000000]
+dataset_sizes = [10000]
 BATCH_SIZE = 32  # Process 32 waveforms per GPU batch
 MAX_HITS = 8
 LABELS_PER_WF = 800
@@ -128,7 +133,7 @@ LABELS_PER_WF = 800
 for d_size in dataset_sizes:
     print(f"Generating dataset with {d_size} waveforms...")
 
-    PATH_TO_SAVE = f'/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/{d_size}_ver3.npy'
+    PATH_TO_SAVE = f'/sdf/home/c/carsmith/thesis_figures/10k_1pmt.npy'
     Path(PATH_TO_SAVE).parent.mkdir(parents=True, exist_ok=True)
     
     sim_waveforms = []
@@ -138,6 +143,8 @@ for d_size in dataset_sizes:
     per_wf_labels = []
     
     num_batches = (d_size + BATCH_SIZE - 1) // BATCH_SIZE
+    
+    all_infos = []
     
     # Use ThreadPoolExecutor to parallelize parameter generation
     with ThreadPoolExecutor(max_workers=4) as executor:
@@ -158,9 +165,10 @@ for d_size in dataset_sizes:
             # If we have previous batch parameters, process them on GPU
             if batch_idx > 0:
                 batch_params = param_futures.pop(0).result()
-                batch_results = process_waveform_batch(
-                    sim, device, batch_params, single_phot_amplitude, sim.downsample_factor
+                batch_results, infos = process_waveform_batch(
+                    sim, device, batch_params, single_phot_amplitude, sim.downsample_factor, return_info=True
                 )
+                all_infos.extend(infos)
                 
                 # Store results
                 for result in batch_results:
@@ -175,9 +183,10 @@ for d_size in dataset_sizes:
         # Process remaining batches
         for future in param_futures:
             batch_params = future.result()
-            batch_results = process_waveform_batch(
-                sim, device, batch_params, single_phot_amplitude, sim.downsample_factor
+            batch_results, infos = process_waveform_batch(
+                sim, device, batch_params, single_phot_amplitude, sim.downsample_factor, return_info=True
             )
+            all_infos.extend(infos)
             
             for result in batch_results:
                 sim_waveforms.append(result['waveform'])
@@ -193,6 +202,7 @@ for d_size in dataset_sizes:
     data['num_photons'] = [n.tolist() for n in per_wf_num_photons]
     data['token_labels'] = [l.tolist() for l in per_wf_labels]
     data['last_phot_arrival'] = [l.tolist() for l in per_wf_latest_photon_times]
+    data['infos'] = all_infos
 
     import pickle
     with open(PATH_TO_SAVE, 'wb') as f:

@@ -8,6 +8,7 @@ sys.path.append("../..")
 
 import numpy as np
 import torch
+from torch.utils.data import DataLoader, random_split
 from tqdm import tqdm
 
 import matplotlib
@@ -18,9 +19,105 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
-from data_utils import make_wf_dataloaders
 from model import ConformerModel
+from data_utils import WaveformDataset, labelled_collate_fn
 
+
+'''
+Makes waveform dataloaders and precomputes token weights based on linear fits
+'''
+def make_wf_dataloaders(path, batch_size=25, val_ratio=0.1, test_ratio=0.0, generator=None, norm=True, token_size=10):
+    
+    load_wfs = np.load(path, allow_pickle=True)
+    full_data = load_wfs
+
+    dataset = WaveformDataset(full_data)
+    
+    ############## Precompute token weights (vectorized) ############
+    waveforms = dataset.waveforms.cpu().numpy()   # (N, L)
+    N, L = waveforms.shape
+    num_tokens = L // token_size
+
+    # Reshape to (N, num_tokens, token_size) — no copy, just a view
+    tokens = waveforms[:, :num_tokens * token_size].reshape(N, num_tokens, token_size)
+
+    # Vectorized slope computation over all N and num_tokens simultaneously
+    x = np.arange(token_size, dtype=np.float32)
+    x_mean = x.mean()
+    x_centered = x - x_mean                                  # (token_size,)
+    x_denom = np.sum(x_centered ** 2)
+
+    y_mean = tokens.mean(axis=-1, keepdims=True)              # (N, num_tokens, 1)
+    y_centered = tokens - y_mean                              # (N, num_tokens, token_size)
+    all_slopes = (y_centered * x_centered).sum(axis=-1) / x_denom  # (N, num_tokens)
+
+    # Global robust stats
+    flat_slopes = all_slopes.ravel()
+    med = np.median(flat_slopes)
+    mad = np.median(np.abs(flat_slopes - med)) + 1e-6
+
+    # Vectorized weights
+    z = (all_slopes - med) / mad                              # (N, num_tokens)
+    token_weights = slope_weights(z).astype(np.float32)       # (N, num_tokens)
+
+    dataset.token_labels = torch.from_numpy(token_weights).float()
+
+    collate_func = labelled_collate_fn(norm)
+
+    g = generator
+
+    total_size = len(dataset)
+    val_size = int(total_size * val_ratio)
+    test_size = int(total_size * test_ratio)
+    train_size = total_size - val_size - test_size
+    train_dataset, val_dataset, test_dataset = random_split(dataset, [train_size, val_size, test_size], generator=g)
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=batch_size,
+        shuffle=True,
+        generator=g,
+        collate_fn=collate_func,
+        num_workers=0,
+        pin_memory=False,
+        drop_last=False
+    )
+    
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        collate_fn=collate_func,
+        num_workers=0,
+        pin_memory=False,
+        drop_last=False
+    )
+    
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        collate_fn=collate_func,
+        num_workers=0,
+        pin_memory=False,
+        drop_last=False
+    )
+
+    return train_loader, val_loader, test_loader
+
+def token_slope(y):
+    x = np.arange(len(y))
+    x_mean = x.mean()
+    y_mean = y.mean()
+    return np.sum((x - x_mean) * (y - y_mean)) / np.sum((x - x_mean)**2)
+
+def robust_z(scores, eps=1e-6):
+    med = np.median(scores)
+    mad = np.median(np.abs(scores - med))
+    return (scores - med) / (mad + eps)
+
+def slope_weights(z, z0=-3.0, alpha=50, beta=2.0):
+    return 1.0 + alpha / (1.0 + np.exp(beta * (z - z0)))
 
 def set_seed(seed: int = 42):
     random.seed(seed)
@@ -35,6 +132,7 @@ def load_tsne_config(path):
 
 
 def main():
+    print("=============== TSNE Main Running ===============")
     seed = 42
     set_seed(seed)
 
@@ -44,7 +142,7 @@ def main():
     # ----------------------------
     # Paths / config
     # ----------------------------
-    config = load_tsne_config("/sdf/home/c/carsmith/flash_reconstruction/self_supervised_flash/evaluate_plots/tsne_paths.yaml")
+    config = load_tsne_config("/sdf/home/c/carsmith/flash_reconstruction/self_supervised_flash/evaluate/tsne_paths.yaml")
 
     data_path = config["data_path"]
     checkpoints = config["checkpoints"]
@@ -66,6 +164,7 @@ def main():
         generator=g,
         norm=False,
     )
+    print("Dataloaders done.")
 
     for ckpt_info in checkpoints:
 
@@ -81,10 +180,14 @@ def main():
         model_config = ckpt_info["model"]
         num_prototypes = model_config["num_prototypes"]
         masking_ratio = model_config["masking_ratio"]
+        decoder_depth = model_config["decoder_depth"]
+        decoder_factor = model_config["decoder_factor"]
 
         model = ConformerModel(
             num_prototypes=num_prototypes,
             dino_masking_ratio=masking_ratio,
+            decoder_depth=decoder_depth,
+            d_decoder_factor=decoder_factor
         ).to(device)
 
         checkpoint = torch.load(
@@ -191,7 +294,6 @@ def main():
         plt.close()
 
         print(f"Saved: {fig_path}")
-
 
 if __name__ == "__main__":
     main()

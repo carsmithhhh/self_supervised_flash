@@ -6,7 +6,6 @@ except for fully SSL formulations. No weighting based on inverse class frequency
 tokens above a certain amplitude threshold as 100x. 
 '''
 
-import copy
 import math
 import torch
 import numpy as np
@@ -20,7 +19,7 @@ from tqdm import tqdm
 import os
 
 ######################## Settings ##################################
-CURRENT_CKPT_PATH = "/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/mae_grid_16/"
+CURRENT_CKPT_PATH = "/sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/depths_11/"
 SAVE_CKPT = True
 
 os.makedirs(CURRENT_CKPT_PATH, exist_ok=True)
@@ -29,7 +28,7 @@ os.makedirs(CURRENT_CKPT_PATH, exist_ok=True)
 
 def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, scheduler, 
                     device, epochs=10, logger=None, use_dino=False, use_mae=True, scale_norm=5,
-                    token_size=10):
+                    token_size=10, return_mae=False, start_epoch=0):
     
     # define dictionary to store training metrics
     logger.config.update({
@@ -42,15 +41,25 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
         'dino_loss': [],
         'mae_loss': [],
         'total_loss': [],
-        'detection_probe_acc': []
+        'detection_probe_acc': [],
+        'mae_batch': [],
+        'attn_maps': [],
+        'attn_data': []
     }
     if not use_dino:
         results.pop('dino_loss')
     if not use_mae:
         results.pop('mae_loss')
+    if not return_mae:
+        results.pop('mae_batch')
+        results.pop('attn_maps')
+        results.pop('attn_data')
 
     # instantiate counter for step and offset
-    step = 0
+    step = start_epoch * len(train_loader)  # so EMA lambda and teacher temp resume correctly
+    print("step: ", step)
+    print("start_epoch: ", start_epoch)
+
     total_steps = len(train_loader) * epochs
     eps = 1e-8  # Use larger epsilon for numerical stability in cross-entropy
 
@@ -67,7 +76,7 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
         #momentum = 0.9
         temp_student = 0.1
         
-    for epoch in range(epochs):
+    for epoch in range(start_epoch, epochs):
         total_loss = 0.0
         dino_loss = 0.0
         mae_loss = 0.0
@@ -177,6 +186,10 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
             # MAE forward pass
             masked_loss = torch.tensor(0.0, device=device)
             if use_mae:
+                # 4.08 - DEBUG MASKING
+                # data, x_visible, visible_idx, vis_lengths = student(data, mode='masked_reco')
+                # return data, x_visible, visible_idx, vis_lengths
+
                 x_recon, target_recon, mask = student(data, mode='masked_reco') # mask: [B, L_tokens], 1=masked, 0=visible
 
                 # Upsample token mask to waveform space
@@ -186,6 +199,28 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
                 # Only compute loss on masked positions
                 reco_error = ((x_recon - target_recon) ** 2) * mask_wave * token_weights_wave
                 masked_loss = reco_error.sum() / (mask_wave * token_weights_wave).sum().clamp(min=1)
+
+                if return_mae:
+                    results["mae_batch"] = x_recon, target_recon, mask_wave, token_weights_wave
+
+                    # Finding attention maps
+                    # attn_maps = {}
+                    # hooks = []
+                    # for i, layer in enumerate(student.conformer.conformer_layers):
+                    #     hooks.append(layer.register_forward_hook(make_hook(i, attn_maps)))
+
+                    # with torch.no_grad():
+                    #     student.eval()
+                    #     _ = student(data, mode='just_embeddings')
+
+                    # for h in hooks:
+                    #     h.remove()
+
+                    # results["attn_maps"] = attn_maps
+                    # results["attn_data"] = data
+
+                    return results
+
                 
             loss = (d_loss + masked_loss)
             
@@ -288,9 +323,12 @@ def ssl_pretraining(student, teacher, train_loader, val_loader, optimizer, sched
         # Validation - Detection Probe
         if (epoch + 1) % 1 == 0:
             torch.cuda.empty_cache()  # Clear before validation
+            logger.log({
+                "epoch": epoch + 1
+            })
             
             # Instantiate val optimizer
-            head = DetectionMLP()
+            head = DetectionMLP(d_model=student.d_model)
             total_head_params = sum(p.numel() for p in head.parameters())
             print(f"Total number of parameters: {total_head_params:,}")
             
@@ -628,3 +666,16 @@ def sinkhorn_knopp(scores, n_iterations=3, epsilon=0.05):
         x = x / row_sum
     
     return x  # [N, K], rows sum to 1
+
+
+# For retrieving attn maps
+def make_hook(layer_idx, attn_maps):
+    def hook(module, input, output):
+        x = input[0]  # [B, L, d_model] — input to the conformer layer
+        with torch.no_grad():
+            x_norm = module.self_attn_layer_norm(x)
+            _, attn = module.self_attn(x_norm, x_norm, x_norm,
+                                       need_weights=True,
+                                       average_attn_weights=False)
+            attn_maps[f"layer_{layer_idx}"] = attn.detach().cpu().half()  # [B, n_heads, L, L] # store as float16 to save memory
+    return hook

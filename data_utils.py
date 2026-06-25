@@ -319,29 +319,52 @@ class RandomMasking:
             raise ValueError(f"Unknown mode: {self.mode}")
         
 
-# parallization on cpu with threads
 class RandomSpanMasking:
-    def __init__(self, masking_p, mean_span=5, mode='dino'):
+    def __init__(self, masking_p, mean_span=5, mode='dino', epsilon=0.01, min_span=1):
         self.masking_p = masking_p
         self.mode = mode
         self.mean_span = mean_span
+        self.epsilon = epsilon      # acceptable deviation from target ratio
+        self.min_span = min_span    # smallest span length to attempt
 
     def _mask_single(self, L, target_masked, geometric_p):
         mask = np.zeros(L, dtype=bool)
         n_masked = 0
+        current_mean_span = 1.0 / geometric_p  # start at requested mean span
+
         while n_masked < target_masked:
-            l = np.random.geometric(geometric_p)
+            # Check if we're within epsilon of the target — if so, done
+            if (target_masked - n_masked) / L < self.epsilon:
+                break
+
+            l = np.random.geometric(1.0 / current_mean_span)
             l = min(l, target_masked - n_masked)
+
             unmasked_positions = np.where(~mask)[0]
             valid_starts = [
                 pos for pos in unmasked_positions
                 if pos + l <= L and not mask[pos:pos + l].any()
             ]
+
             if not valid_starts:
-                break
+                # Shrink the mean span and retry — smaller spans are easier to place
+                current_mean_span = max(current_mean_span / 2, self.min_span)
+                if current_mean_span <= self.min_span:
+                    # Last resort: place individual tokens greedily
+                    remaining = np.where(~mask)[0]
+                    slots_needed = target_masked - n_masked
+                    if len(remaining) == 0:
+                        break
+                    chosen = remaining[:slots_needed]  # take from the front; order doesn't matter
+                    mask[chosen] = True
+                    n_masked += len(chosen)
+                    break
+                continue  # retry with smaller span
+
             start = valid_starts[np.random.randint(len(valid_starts))]
             mask[start:start + l] = True
             n_masked += l
+
         return mask
 
     def __call__(self, waveform_batch):
@@ -374,9 +397,69 @@ class RandomSpanMasking:
                 range(B)
             ))
 
-        mask = np.stack(masks)                              # [B, L]
-        mask = torch.from_numpy(mask).float().to(device)   # [B, L]
+        mask = np.stack(masks)
+        mask = torch.from_numpy(mask).float().to(device)
         return mask
+# VERSION BEFORE 4.14.26 ~ Undershoots high masking ratios
+# class RandomSpanMasking:
+#     def __init__(self, masking_p, mean_span=5, mode='dino'):
+#         self.masking_p = masking_p
+#         self.mode = mode
+#         self.mean_span = mean_span
+
+#     def _mask_single(self, L, target_masked, geometric_p):
+#         mask = np.zeros(L, dtype=bool)
+#         n_masked = 0
+#         while n_masked < target_masked:
+#             l = np.random.geometric(geometric_p)
+#             l = min(l, target_masked - n_masked)
+#             unmasked_positions = np.where(~mask)[0]
+#             valid_starts = [
+#                 pos for pos in unmasked_positions
+#                 if pos + l <= L and not mask[pos:pos + l].any()
+#             ]
+#             if not valid_starts:
+#                 break
+#             start = valid_starts[np.random.randint(len(valid_starts))]
+#             mask[start:start + l] = True
+#             n_masked += l
+#         return mask
+
+#     def __call__(self, waveform_batch):
+#         """DINO mode: expects [B, C, L], returns (masked_input, mask) as before."""
+#         assert self.mode == 'dino', \
+#             "Use .mask_tokens(B, L, device) for MAE token-space masking."
+#         B, C, L = waveform_batch.shape
+#         target_masked = int(self.masking_p * L)
+#         geometric_p = 1.0 / self.mean_span
+
+#         with ThreadPoolExecutor() as executor:
+#             masks = list(executor.map(
+#                 lambda _: self._mask_single(L, target_masked, geometric_p),
+#                 range(B)
+#             ))
+
+#         mask = np.stack(masks)
+#         mask = torch.from_numpy(mask).to(waveform_batch.device)
+#         mask = mask.unsqueeze(1).expand(-1, C, -1)
+#         return waveform_batch, waveform_batch * (~mask)
+
+#     def mask_tokens(self, B, L, device):
+#         """MAE mode: operates directly in token space. Returns [B, L] float mask, 1=masked."""
+#         target_masked = int(self.masking_p * L)
+#         geometric_p = 1.0 / self.mean_span
+
+#         with ThreadPoolExecutor() as executor:
+#             masks = list(executor.map(
+#                 lambda _: self._mask_single(L, target_masked, geometric_p),
+#                 range(B)
+#             ))
+
+#         mask = np.stack(masks)                              # [B, L]
+#         mask = torch.from_numpy(mask).float().to(device)   # [B, L]
+#         return mask
+    
+
 # class RandomSpanMasking:
 #     def __init__(self, masking_p, mean_span=5, mode='dino'):
 #         self.masking_p = masking_p

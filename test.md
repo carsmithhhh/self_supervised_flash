@@ -1,0 +1,30 @@
+TEXT
+====
+
+We model the temporal structure of detected optical signals by sampling a sequence of stochastic processes in addition to simulating the photon time-of-flight. After sampling photon arrival times across PMT channels from our transport model, additional delays are applied to account for the physical mechanisms governing scintillation and detection. The scintillation response of liquid argon is described by a bi-exponential model, representing the singlet and triplet de-excitation channels with time constants of 6 ns and 1300 ns \cite{SBND light paper}, respectively. The relative population of these channels is controlled by a singlet fraction parameter, configurable by the user. 
+
+In addition, delays are sampled from the wavelength-shifter response. The TPB re-emission time profile is modeled as a four-exponential distribution \cite{Segreto 2015}, with components at 5 ns (chosen as a representative fast component below 10 ns), 49 ns, 309 ns, and 3550 ns, contributing 60\%, 30\%, 2\%, and 8\% of the emitted photons, respectively.
+
+Finally, we account for the transit time spread associated with the propagation of photoelectrons through the PMT dynode chain. For each detected photon, an additional delay is sampled from a Gaussian distribution with a standard deviation derived from the specified full width at half maximum (FWHM). We use the conversion
+\begin{equation}
+    \sigma = \frac{\mathrm{FWHM}}{2\sqrt{2\ln 2}}
+\end{equation}
+\cite{SBND light paper}, which yields $\sigma \approx 1.02$ ns for a FWHM of $2.4$ ns. In our implementation, this delay is sampled from a Gaussian distribution with mean $55$ ns and FWHM $2.4$ ns. For flexibility, we allow this mean offset to be optionally applied or omitted. When enabled, the sampled delay includes the full transit time, while otherwise only the stochastic spread is applied about zero. 
+
+Following the application of stochastic delays, the discrete photoelectron arrival time distributions are converted into analog waveforms through convolution with a parameterized single-electron response (SER) kernel. This kernel includes effects of AC coupling, amplification, and shaping. Its duration is set to 10 microseconds, ensuring that it approximately integrates to zero, and its shape includes a prompt peak followed by a long-duration overshoot. It is constructed to reproduce experimental observables according to \cite{SBND light paper}, including the relative amplitude of the overshoot, its temporal extent, and the overall normalization of the signal. Variations in detector gain are incorporated by jittering the SER kernel for each photoelectron by a multiplicative factor sampled from a normalized Gaussian with a variance of 10%. To improve numerical accuracy, the kernel convolution is performed on a temporally oversampled (by a factor of 10) grid, allowing sub-nansecond structure in the waveform to be resolved before downsampling to the final digitization rate. 
+
+Following the application of stochastic delays, the discrete photoelectron arrival time distribution is converted into an analog waveform through convolution with a parameterized single-electron response (SER) kernel. This kernel incorporates the effects of AC coupling, amplification, and shaping. Its duration is set to $10~\mu$s, ensuring that it integrates to approximately zero, and its shape consists of a prompt peak followed by a long-duration overshoot. The kernel is constructed to reproduce experimental observables reported in \cite{SBND light paper}, including the relative amplitude of the overshoot, its temporal extent, and the overall normalization of the signal. Variations in detector gain are incorporated by applying a multiplicative jitter to the SER response for each photoelectron, sampled from a Gaussian distribution with mean $1$ and standard deviation $0.1$. To improve numerical accuracy, the convolution is performed on a temporally oversampled grid (by a factor of 10), allowing sub-nanosecond structure in the waveform to be resolved before downsampling to the final digitization rate. 
+
+The digitized waveform is further modified to account for electronic noise and finite ADC resolution. Baseline ADC fluctuations are applied per-time-tick by sampling an multiplicative factor from a Gaussian distribution with a mean of 1 and a variance fo 2.6 ADC. A global scaling factor is also including that maps the analog signal into the available dynamic range of the digitizer. An offset is applied to accomodate the asymmetric dynamic range required by the response, ensuring both the primary pulse and overshoot are preserved without saturation. 
+
+The digitized waveform is further modified to account for electronic noise and finite ADC resolution. Baseline noise is applied at each time tick by sampling a multiplicative factor from a Gaussian distribution with standard deviation $2.6$ ADC counts. A global scaling factor is applied to map the analog signal into the available dynamic range of the digitizer. An offset (pedestal value) is added to accommodate the asymmetric dynamic range required by the response, ensuring that both the primary pulse and overshoot are preserved without saturation. 
+
+This sequence of stochastic delay modeling, kernel convolution, and digitization produces realistic optical waveforms that retain the essential timing and amplitude characteristics necessary for downstream reconstruction and analysis.
+
+
+SOURCES
+=======
+
+E. Segreto, Evidence of delayed light emission of tetraphenyl-butadiene excited by liquid-argon scintillation light. Phys. Rev. C (2015). https://doi.org/10.1103/physrevc.91.035503
+
+SBND Collaboration. Scintillation light in SBND: simulation, reconstruction, and expected performance of the photon detection system. Eur. Phys. J. C 84, 1046 (2024). https://doi.org/10.1140/epjc/s10052-024-13306-3
