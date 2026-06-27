@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self_supervised_flash"
+version = "0.1.0"
+description = "Self-supervised pretraining (MAE / DINO / contrastive) for LArTPC optical-flash detection."
+requires-python = ">=3.8"
+dependencies = [
+    "torch",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "pyyaml",
+    "matplotlib",
+    "tqdm",
+    "wandb",
+]
+
+# Shared architecture/data live as top-level modules; pretraining is a package.
+[tool.setuptools]
+py-modules = ["conformer", "models", "data", "masking", "model", "data_utils"]
+
+[tool.setuptools.packages.find]
+include = ["pretraining*"]

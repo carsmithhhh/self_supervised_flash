@@ -1,0 +1,50 @@
+# Masked Auto-Encoding — the PREFERRED / default pretraining objective.
+# Run (from repo root):  python pretraining/train.py --config pretraining/configs/mae.yaml
+seed: 42
+
+model:
+  d_model: 144           # deep & narrow; divisible by num_heads
+  num_heads: 6
+  num_layers: 12
+  token_size: 10
+  window_len: 8000
+  decoder_depth: 4
+  d_decoder_factor: 1
+  n_decoder_heads: 6
+  mae_masking_ratio: 0.75
+  dropout: 0.2
+
+data:
+  path: /sdf/home/c/carsmith/sdf_data/flash_detection_data/flash_files/2026_ssl/100000_100khz_dr.npy
+  batch_size: 50
+  val_ratio: 0.1
+  test_ratio: 0.0
+  normalize: false        # arcsinh transform is applied in the training loop instead
+  num_workers: 5
+
+optim:
+  lr: 1.0e-4
+  weight_decay: 0.04
+  warmup_epochs: 5
+
+losses:
+  use_mae: true
+  use_dino: false
+  use_contrastive: false
+  token_weighting: false  # optional slope-based up-weighting of high-signal tokens
+  weights: {mae: 1.0, dino: 1.0, contrastive: 5.0}
+
+train:
+  epochs: 100
+  device: cuda
+  arcsinh_scale: 5.0      # inputs transformed by arcsinh(x / scale); use the same when probing
+  eval_probe: nonlinear   # nonlinear | linear | knn
+  probe_every: 1
+  save_every: 2
+  checkpoint_dir: /sdf/home/c/carsmith/sdf_data/self_supervised_flash/mae_run
+  final_checkpoint: /sdf/home/c/carsmith/sdf_data/self_supervised_flash/mae_run/final.pth
+
+wandb:
+  enabled: false
+  project: ssl_flash
+  name: mae_run

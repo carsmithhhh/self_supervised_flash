@@ -1,3 +1,7 @@
+# Adding
+wandb/*.wandb
+wandb/run-*/
+
 # Checkpoints
 *.txt
 *.pt
